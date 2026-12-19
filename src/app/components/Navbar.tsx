@@ -1,161 +1,111 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Menu, X } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
-import { useNavigate } from 'react-router';
-import { Button } from './ui/button';
-import { motion, AnimatePresence } from 'motion/react';
+import { Menu, X, Download } from 'lucide-react';
+import { SITE_CONFIG } from '@/config/site';
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { isLoggedIn, logout } = useAuth();
   const location = useLocation();
-  const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
     { path: '/', label: 'Home' },
-    { path: '/about', label: 'About' },
-    { path: '/features', label: 'Features' },
+    { path: '/features', label: 'All 10 Modules' },
+    { path: '/guide', label: 'User Guide' },
+    { path: '/calculator', label: 'GST Calculator' },
+    { path: '/compare', label: 'vs Tally' },
     { path: '/pricing', label: 'Pricing' },
-    { path: '/how-it-works', label: 'How It Works' },
     { path: '/contact', label: 'Contact' },
   ];
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-        ? 'bg-white/80 backdrop-blur-lg shadow-lg'
-        : 'bg-transparent'
-        }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+        isScrolled
+          ? 'bg-white/95 backdrop-blur-md shadow-md border-b border-slate-200'
+          : 'bg-white/90 backdrop-blur-sm border-b border-slate-200/70'
+      }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <div className="w-10 h-10 flex items-center justify-center">
-              <img src="/logos/main-logo.jpeg" alt="SmartGodown Logo" className="w-full h-full object-contain mix-blend-multiply" />
-            </div>
-            <span className="font-bold text-[22px] text-[#0f172a] dark:text-white hidden sm:block tracking-tight">
+          <Link to="/" className="flex items-center space-x-2.5 shrink-0">
+            <img
+              src="/logos/main-logo.jpeg"
+              alt="SmartGodown Logo"
+              className="w-9 h-9 rounded-lg object-contain"
+            />
+            <span className="font-extrabold text-xl text-slate-900 tracking-tight">
               SmartGodown
             </span>
           </Link>
 
-            {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-8">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className={`text-[15px] font-semibold transition-colors ${location.pathname === link.path
-                    ? 'text-[#22C55E]'
-                    : 'text-[#475569] dark:text-gray-300 hover:text-[#22C55E]'
-                    }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
+          <div className="hidden lg:flex items-center space-x-6">
+            {navLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                className={`text-sm font-semibold transition-colors ${
+                  location.pathname === link.path
+                    ? 'text-blue-600'
+                    : 'text-slate-600 hover:text-blue-600'
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
 
-            {/* Right Side Actions */}
-            <div className="flex items-center space-x-3">
-
-            {/* Desktop Buttons */}
-            <div className="hidden md:flex items-center space-x-6 ml-2">
-              {isLoggedIn ? (
-                <>
-                  <Button variant="ghost" onClick={() => { logout(); navigate('/'); }} className="text-gray-700 dark:text-gray-300 font-semibold text-[15px]">
-                    Logout
-                  </Button>
-                  <Button onClick={() => navigate('/dashboard')} className="bg-[#22C55E] hover:bg-[#22C55E]/90 text-white font-semibold text-[15px] rounded-[8px] px-6 py-5">
-                    Dashboard
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <button onClick={() => navigate('/login')} className="text-[#0f172a] dark:text-white font-semibold text-[15px] hover:text-[#22C55E] bg-transparent">
-                    Login
-                  </button>
-                  <Button onClick={() => navigate('/register')} className="bg-[#22C55E] hover:bg-[#22C55E]/90 text-white font-semibold text-[15px] px-6 rounded-[8px] py-5">
-                    Start Free Trial
-                  </Button>
-                </>
-              )}
-            </div>
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
+          <div className="flex items-center gap-2">
+            <a
+              href={SITE_CONFIG.downloadUrl}
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors"
             >
-              {isMobileMenuOpen ? (
-                <X className="w-6 h-6 text-gray-700 dark:text-gray-300" />
-              ) : (
-                <Menu className="w-6 h-6 text-gray-700 dark:text-gray-300" />
-              )}
+              <Download className="w-3.5 h-3.5" />
+              Download Trial (.exe)
+            </a>
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label="Toggle Menu"
+              className="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100"
+            >
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white dark:bg-gray-900 border-t dark:border-gray-800"
-          >
-            <div className="px-4 py-4 space-y-3">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={`block px-4 py-2 rounded-lg ${location.pathname === link.path
-                    ? 'bg-[rgb(var(--accent-primary))]/10 text-[rgb(var(--accent-primary))]'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
-                    }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <div className="pt-4 space-y-2">
-                {isLoggedIn ? (
-                  <>
-                    <Button variant="outline" className="w-full" onClick={() => { logout(); setIsMobileMenuOpen(false); navigate('/'); }}>
-                      Logout
-                    </Button>
-                    <Button onClick={() => { setIsMobileMenuOpen(false); navigate('/dashboard'); }} className="w-full bg-[rgb(var(--accent-primary))] hover:bg-[rgb(var(--accent-primary))]/90 text-white">
-                      Dashboard
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <Button variant="outline" className="w-full" onClick={() => { setIsMobileMenuOpen(false); navigate('/login'); }}>
-                      {/* {t('nav.login') || 'Login'} */}
-                      Login
-                    </Button>
-                    <Button onClick={() => { setIsMobileMenuOpen(false); navigate('/login'); }} className="w-full bg-[rgb(var(--accent-primary))] hover:bg-[rgb(var(--accent-primary))]/90 text-white">
-                      {/* {t('nav.startTrial')} */}
-                      Start Free Trial
-                    </Button>
-                  </>
-                )}
-              </div>
-            </div>
-          </motion.div>
+          <div className="lg:hidden py-3 border-t border-slate-200 space-y-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`block px-3 py-2 rounded-lg text-sm font-semibold ${
+                  location.pathname === link.path
+                    ? 'bg-blue-50 text-blue-600'
+                    : 'text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <a
+              href={SITE_CONFIG.downloadUrl}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="block mx-3 mt-2 text-center px-4 py-2.5 rounded-lg bg-emerald-600 text-white font-bold text-sm"
+            >
+              Download Windows Trial (.exe)
+            </a>
+          </div>
         )}
-      </AnimatePresence>
+      </div>
     </nav>
   );
 }

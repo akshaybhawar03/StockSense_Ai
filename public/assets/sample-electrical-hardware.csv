@@ -1,0 +1,9 @@
+SKU,Product Name,Category,Brand,Size / Gauge,Display Unit,Base Unit,Conversion Factor,Quantity,Cost Price,Sale Price,Wholesaler Rate,Sub-Dealer Rate,Contractor Rate,MRP,GST %,HSN Code,Reorder Threshold
+EL-101,Polycab FR PVC Wire 1.5 sqmm (Red),Electrical,Polycab,1.5 sqmm Red,COIL,MTR,90,25,1280,1520,1420,1460,1480,1650,18,8544,5
+EL-102,Anchor Roma 6A 1-Way Switch,Electrical,Anchor,6A 1-Way,BOX,PCS,20,30,440,560,510,525,540,620,18,8536,5
+EL-103,Legrand 32A DP MCB (C-Curve),Switchgear,Legrand,32A DP C-Curve,BOX,PCS,6,18,2160,2650,2490,2540,2590,2850,18,8536,4
+PL-201,Astral CPVC Pipe 1 Inch (SDR 11),Plumbing,Astral,1 Inch SDR 11,PKT,LENGTH,10,15,3100,3650,3450,3520,3580,3950,18,3917,3
+PL-202,Finolex UPVC Elbow 1.5 Inch,Plumbing,Finolex,1.5 Inch,PKT,PCS,50,20,1150,1450,1350,1380,1410,1600,18,3917,4
+SN-301,Jaquar Continental Pillar Cock,Sanitary,Jaquar,Continental CP,BOX,PCS,1,12,1450,1850,1720,1760,1800,2050,18,8481,3
+HW-401,SS Drywall Screws 1.5 Inch (Black),Hardware,Generic,1.5 Inch Black,BOX,PCS,1000,40,260,360,320,335,345,420,18,7318,5
+HW-402,Hindware Wall Hung Rimless EWC,Sanitary,Hindware,Rimless White,PCS,PCS,1,8,5800,7200,6750,6900,7050,7990,18,6910,2

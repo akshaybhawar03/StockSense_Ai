@@ -1,22 +1,24 @@
 import { MessageCircle } from 'lucide-react';
-import { motion } from 'motion/react';
+import { buildWhatsAppUrl } from '@/config/site';
 
 export function WhatsAppButton() {
   const handleClick = () => {
-    window.open('https://wa.me/1234567890', '_blank');
+    window.open(
+      buildWhatsAppUrl('Namaste! I visited smartgodown.in and want a 14-day trial / demo of SmartGodown Offline ERP.'),
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
   return (
-    <motion.button
+    <button
+      type="button"
       onClick={handleClick}
-      className="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg transition-colors"
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
-      initial={{ opacity: 0, y: 100 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 1 }}
+      aria-label="Chat on WhatsApp"
+      title="Chat on WhatsApp (+91 96072 75596)"
+      className="fixed bottom-6 right-6 z-50 bg-emerald-600 hover:bg-emerald-700 text-white p-3.5 rounded-full shadow-lg transition-transform hover:scale-105 cursor-pointer"
     >
       <MessageCircle className="w-6 h-6" />
-    </motion.button>
+    </button>
   );
 }

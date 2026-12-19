@@ -1,9 +1,10 @@
-# Smart Inventory Predictor App
+# SmartGodown Website (`smartgodown.in`)
 
-This is a code bundle for Smart Inventory Predictor App. The original project is available at https://www.figma.com/design/w4WjMqERnLoe4Ch1WyRhTX/Smart-Inventory-Predictor-App.
+Marketing, documentation, GST/Coil-to-Meter calculator, and Windows installer distribution site for **SmartGodown Offline Desktop ERP** (React + Vite + Tailwind CSS v4 + Vercel).
 
-## Running the code
+## Scripts
 
-Run `npm i` to install the dependencies.
-
-Run `npm run dev` to start the development server.
+- `npm install` — Install packages
+- `npm run dev` — Local development server
+- `npm run typecheck` — Run `tsc --noEmit`
+- `npm run build` — Build production bundle into `dist/` for Vercel

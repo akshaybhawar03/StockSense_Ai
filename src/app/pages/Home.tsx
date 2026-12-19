@@ -1,420 +1,483 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
-import { useLanguage } from '../contexts/LanguageContext';
-import { Button } from '../components/ui/button';
-import { Card } from '../components/ui/card';
-import { Input } from '../components/ui/input';
+import { Link } from 'react-router';
 import {
-  TrendingDown,
-  AlertTriangle,
-  FileSpreadsheet,
-  Eye,
-  Brain,
-  Bell,
-  TrendingUp,
-  Package,
-  DollarSign,
-  BarChart3,
-  Zap,
-  Shield,
-  Clock,
-  Target,
   CheckCircle2,
-  X
+  Download,
+  FileText,
+  MessageCircle,
+  Copy,
+  Send,
+  ShieldCheck,
+  Boxes,
+  Truck,
+  Calculator as CalcIcon,
+  ReceiptIndianRupee,
+  Lock,
+  ChevronDown,
 } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../components/ui/dialog';
-import { TrialModal } from '../components/TrialModal';
+import { toast } from 'sonner';
+import { SITE_CONFIG, buildWhatsAppUrl } from '@/config/site';
+
+const PAIN_POINTS = [
+  {
+    icon: Boxes,
+    title: '1. Mixed Multi-Unit Billing (COIL + MTR)',
+    desc: 'Stock in Coils, Boxes, Lengths, Rolls, Sets, or Packets and bill whole packs plus loose base units simultaneously—no manual calculator mistakes.',
+  },
+  {
+    icon: Truck,
+    title: '2. Site Delivery Challans & Returns',
+    desc: 'Dispatch material to project sites on Delivery Challan (DC), record unused site returns, and convert only net consumed goods into a GST Tax Invoice.',
+  },
+  {
+    icon: FileText,
+    title: '3. Dead Stock & Blocked Cash Alerts',
+    desc: 'Immediately flags items sitting unsold for 60–180+ days across Main Counter and Back Godowns so trapped working capital comes back as cash.',
+  },
+  {
+    icon: ReceiptIndianRupee,
+    title: '4. Contractor & Sub-Dealer Rate Tiers',
+    desc: 'Assign Retail, Contractor, Sub-Dealer, or Wholesaler rate slabs per party—plus automatic Last Party Sold Rate recall at billing.',
+  },
+  {
+    icon: Lock,
+    title: '5. Staff Cost Lock & Discount PIN',
+    desc: 'Keep Purchase Cost & Profit Margin hidden from Staff logins, and freeze bills for Owner PIN/Password approval when discounts or credit limits exceed rules.',
+  },
+  {
+    icon: ShieldCheck,
+    title: '6. One-Click CA & GST Compliance',
+    desc: 'Full CGST/SGST/UTGST/IGST, Composition, RCM, LUT Exports, e-Way Bill (> ₹50k) JSON, e-Invoice 1.1 JSON, GSTR-2B reconciliation, and Tally XML.',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'Does SmartGodown work without internet inside my shop or basement godown?',
+    a: 'Yes. Every invoice, stock update, Challan, Cashbook entry, report, and backup runs 100% locally in SQLite on your Windows PC. Zero cloud lag and zero internet dependency.',
+  },
+  {
+    q: 'My CA already uses Tally. Will SmartGodown replace or work with Tally?',
+    a: 'Keep Tally for your CA if you want! SmartGodown handles fast counter billing (COIL+MTR, UPI QR, thermal receipts, godown stock, staff control) and exports 1-click Tally XML, GSTR-1 JSON, and GSTR-3B / GSTR-2B reconciliation directly for your CA.',
+  },
+  {
+    q: 'What happens if my billing PC crashes or has a power cut?',
+    a: 'SQLite WAL mode protects against sudden power loss mid-bill, and SmartGodown automatically writes hot snapshots to your configured secondary drive (e.g. D:\\SmartGodown_Backups) and any Google Drive / OneDrive local sync folder.',
+  },
+  {
+    q: 'Why does Windows sometimes show "Windows protected your PC" on installer launch?',
+    a: 'New desktop installers without a paid EV hardware certificate may show Windows SmartScreen initially. Simply click "More info" → "Run anyway" to install safely.',
+  },
+];
 
 export function Home() {
-  const { t } = useLanguage();
-  const [showROICalculator, setShowROICalculator] = useState(false);
-  const [showTrialModal, setShowTrialModal] = useState(false);
-  const [inventoryValue, setInventoryValue] = useState('');
+  const [actShop, setActShop] = useState('');
+  const [actEmail, setActEmail] = useState('');
+  const [actPlan, setActPlan] = useState('Distributor Pro (Rs 4,999/yr)');
+  const [actMachine, setActMachine] = useState('');
 
-  const calculateROI = () => {
-    const value = parseFloat(inventoryValue);
-    if (!value) return 0;
-    return (value * 0.25).toFixed(0); // Estimate 25% cash recovery
+  const buildActivationMessage = () => {
+    const shop = actShop.trim() || 'My Shop';
+    const email = actEmail.trim() || 'N/A';
+    const machineId = actMachine.trim() || '<NOT_PASTED_YET>';
+    return `SmartGodown License Request\nShop/Business: ${shop}\nEmail: ${email}\nPlan: ${actPlan}\nMachine ID: ${machineId}`;
+  };
+
+  const handleCopyActivation = async () => {
+    try {
+      await navigator.clipboard.writeText(buildActivationMessage());
+      toast.success('Activation details copied! Share via WhatsApp or Email.');
+    } catch {
+      toast.error('Unable to copy automatically. Please copy manually.');
+    }
   };
 
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="pt-16 sm:pt-24 pb-12 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#e9edf1] via-[#f1f5f9] to-[#ffffff] relative overflow-hidden">
-        {/* Adds soft lighting effect like in the image */}
-        <div className="absolute top-0 left-[-10%] w-[50%] h-[50%] bg-[#ffffff] blur-[120px] rounded-full pointer-events-none"></div>
-        <div className="absolute bottom-0 right-[-10%] w-[50%] h-[50%] bg-[#ffffff] blur-[120px] rounded-full pointer-events-none"></div>
-        
-        <div className="max-w-7xl mx-auto flex flex-col items-center text-center relative z-10">
-          
-          {/* Badge */}
-          <div className="mb-4 mt-6 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#22C55E]/10 text-[#22C55E] font-semibold text-sm border border-[#22C55E]/30 shadow-sm">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.2 1.2L3 12l5.8 1.9a2 2 0 0 1 1.2 1.2L12 21l1.9-5.8a2 2 0 0 1 1.2-1.2L21 12l-5.8-1.9a2 2 0 0 1-1.2-1.2Z"/></svg>
-            Trusted by Indian E-commerce Sellers
+    <div className="bg-[#F4F6F9] text-slate-900">
+      {/* Hero */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12">
+        <div className="grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">
+              100% Offline Windows Desktop ERP • Built for Indian Wholesalers &amp; Shops
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              Fast Local GST Billing,{' '}
+              <code className="bg-blue-50 text-blue-700 px-2 py-0.5 rounded-lg text-2xl sm:text-4xl font-mono">
+                COIL + MTR
+              </code>{' '}
+              Stock &amp; Godown ERP — Zero Internet Required.
+            </h1>
+            <p className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+              Designed for Electrical, Hardware, Plumbing, Sanitaryware &amp; Spare Parts counters in Tier 2 &amp; Tier 3 cities. Import your Excel sheet in 2 minutes, bill mixed units without calculators, track site Delivery Challans, reconcile GSTR-2B, and keep 100% of business data on your own PC.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <a
+                href={SITE_CONFIG.downloadUrl}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                Download Windows Trial (.exe)
+              </a>
+              <a
+                href={SITE_CONFIG.screenshotsPdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-colors"
+              >
+                <FileText className="w-4 h-4" />
+                View 24-Screen Tour (PDF)
+              </a>
+              <a
+                href={buildWhatsAppUrl('Namaste! I want a demo / 14-day free trial of SmartGodown Offline ERP.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-semibold text-sm transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 text-emerald-600" />
+                Chat on WhatsApp
+              </a>
+            </div>
+            <p className="text-xs text-slate-500">
+              14-Day Free Trial (Full Features) • {SITE_CONFIG.version} • Local SQLite + Auto Backup Mirroring
+            </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-x-12 gap-y-12 items-center text-left w-full mt-2">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="w-full lg:max-w-[650px] xl:max-w-[700px] flex-shrink-0"
-            >
-              <h1 className="text-[30px] sm:text-[44px] lg:text-[56px] xl:text-[64px] font-extrabold text-[#0F172A] leading-[1.1] mb-6 tracking-tight">
-                <span className="sm:whitespace-nowrap">Stop Losing <span className="text-[#22C55E]">₹Lakhs</span></span><br />
-                on Dead Stock<br />
-                Every Month
-              </h1>
-              <p className="text-[15px] sm:text-[18px] lg:text-[20px] text-[#475569] mb-8 sm:mb-10 leading-[1.6] font-medium">
-                India's #1 AI-powered inventory management platform. Predict demand with 95% accuracy, get WhatsApp alerts for low stock, and recover trapped working capital in weeks.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                <Button onClick={() => setShowTrialModal(true)} className="bg-[#22C55E] hover:bg-[#22C55E]/90 text-white px-8 py-7 text-[16px] font-semibold rounded-[10px] flex items-center justify-center gap-3 transition-colors shadow-md">
-                  Start 14-Day Free Trial
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                </Button>
-                <Button variant="outline" className="px-8 py-7 text-[16px] font-semibold rounded-[10px] flex items-center justify-center gap-3 bg-white text-[#0F172A] border border-gray-200 shadow-sm hover:bg-gray-50 transition-colors">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                  Watch 2-Min Demo
-                </Button>
+          {/* Interactive POS Counter Card Preview */}
+          <div className="lg:col-span-5">
+            <div className="bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
+              <div className="bg-slate-900 text-slate-100 px-4 py-3 text-xs font-semibold flex justify-between items-center">
+                <span>POS Counter (F2) • Contractor Tier Applied</span>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Offline Local DB</span>
               </div>
-            </motion.div>
-
-            {/* Warehouse Image right side */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative w-full flex justify-end"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&h=800&fit=crop"
-                alt="Warehouse"
-                className="w-full max-w-[650px] rounded-[24px] shadow-[0_20px_50px_rgba(0,0,0,0.15)] object-cover aspect-[4/3]"
-              />
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Problem Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-900">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 50 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              {t('problem.title')}
-            </h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { img: 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png', title: t('problem.moneyStuck'), extraClass: 'grayscale sepia hue-rotate-[320deg] saturate-[5000%] brightness-110 drop-shadow-md' },
-              { img: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Symbols/Warning.png', title: t('problem.stockouts') },
-              { img: null, title: t('problem.excelForecasting') },
-              { img: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Magnifying%20Glass%20Tilted%20Right.png', title: t('problem.noVisibility') },
-            ].map((problem, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.8, y: 40 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: index * 0.1, duration: 0.5, type: "spring", stiffness: 100 }}
-                className="h-full flex"
-              >
-                <Card className="p-8 w-full flex flex-col items-center text-center bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-800 group">
-                  <div className="w-20 h-20 mb-6 group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-300 flex items-center justify-center">
-                    {problem.img ? (
-                      <img
-                        src={problem.img}
-                        alt={problem.title}
-                        className={`w-full h-full object-contain drop-shadow-xl ${problem.extraClass || ''}`}
-                        loading="lazy"
-                      />
-                    ) : (
-                      <FileSpreadsheet className="w-16 h-16 text-green-600 drop-shadow-md" />
-                    )}
+              <div className="p-4 space-y-3 text-sm">
+                <div className="flex justify-between items-start bg-slate-50 border border-slate-200 rounded-xl p-3">
+                  <div>
+                    <p className="font-bold text-slate-900">Polycab FR PVC Wire 1.5 sqmm (Red)</p>
+                    <p className="text-xs text-slate-500">HSN 8544 • 18% GST • Base Stock: 2,250 MTR</p>
                   </div>
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white leading-snug">{problem.title}</h3>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Solution Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[rgb(var(--accent-primary))]/5 to-[rgb(var(--accent-secondary))]/5">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8, x: -50 }}
-              whileInView={{ opacity: 1, scale: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, type: "spring", stiffness: 80 }}
-            >
-              <img
-                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop"
-                alt="Analytics dashboard"
-                className="rounded-2xl shadow-2xl"
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8, x: 50 }}
-              whileInView={{ opacity: 1, scale: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, type: "spring", stiffness: 80 }}
-            >
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
-                Connect Once. Get AI-Powered Insights Forever.
-              </h2>
-              <p className="text-lg text-gray-600 dark:text-gray-400 mb-8">
-                Our system seamlessly connects with your store and analyzes years of sales data using advanced AI.
-                Get actionable recommendations to optimize your inventory and free up blocked capital.
-              </p>
-              <Button size="lg" className="bg-[rgb(var(--accent-primary))] hover:bg-[rgb(var(--accent-primary))]/90 text-white">
-                See How It Works
-              </Button>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Core Features Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-900">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 50 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              {t('features.title')}
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-400">
-              Everything you need to optimize your inventory
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {[
-              { img: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Chart%20Decreasing.png', title: t('features.deadStock'), desc: 'Identify products blocking your cash' },
-              { img: 'https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Brain/3D/brain_3d.png', title: t('features.aiForecasting'), desc: 'Predict future demand with 95% accuracy' },
-              { img: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Bell.png', title: t('features.reorder'), desc: 'Never run out of bestsellers' },
-              { img: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Package.png', title: t('features.blockedCapital'), desc: 'See exactly where your money is stuck' },
-              { img: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Mobile%20Phone%20with%20Arrow.png', title: t('features.whatsappAlerts'), desc: 'Get notified right before you stock out' },
-              { img: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Chart%20Increasing.png', title: t('features.trendAnalysis'), desc: 'Discover seasonal sales spikes early' },
-            ].map((feature, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.5, y: 50 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: index * 0.1, duration: 0.5, type: "spring", stiffness: 120 }}
-                whileHover={{ y: -10, scale: 1.05 }}
-                className="col-span-1"
-              >
-                <Card className="p-8 h-full hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-800 bg-gradient-to-br from-white to-gray-50/50 dark:from-gray-900 dark:to-gray-800/50 relative overflow-hidden group">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[rgb(var(--accent-primary))]/10 to-[rgb(var(--accent-secondary))]/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-500"></div>
-                  <div className="w-20 h-20 flex items-center justify-center mb-6 relative z-10 group-hover:rotate-6 group-hover:scale-110 transition-transform duration-300">
-                    <img src={feature.img} alt={feature.title} className="w-full h-full drop-shadow-2xl" loading="lazy" />
+                  <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold">
+                    Last Rate
+                  </span>
+                </div>
+                <div className="flex justify-between items-center bg-slate-50 border border-slate-200 rounded-xl p-3">
+                  <div>
+                    <p className="font-bold text-slate-900">
+                      Qty:{' '}
+                      <code className="bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded text-xs">
+                        2 COIL + 15 MTR
+                      </code>
+                    </p>
+                    <p className="text-xs text-slate-500">Auto-deducts 195 MTR (1 Coil = 90 Mtr)</p>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 relative z-10">{feature.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-400 relative z-10 leading-relaxed">{feature.desc}</p>
-                </Card>
-              </motion.div>
-            ))}
-
-
-          </div>
-
-          {/* Advanced Features Grid */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 30 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, type: "spring", stiffness: 100 }}
-            className="bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900 rounded-3xl p-8 md:p-12"
-          >
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-              Advanced Features for Power Users
-            </h3>
-            <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {[
-                'Seasonal demand prediction',
-                'Festival sales forecasting',
-                'WhatsApp low stock alerts',
-                'Profit margin analyzer',
-                'SKU performance ranking',
-                'Multi warehouse management',
-                'Supplier lead time prediction',
-                'Return impact analysis',
-                'Discount recommendation engine',
-                'Auto purchase order generator',
-                'Slow moving stock alerts',
-                'Category wise prediction',
-                'Best seller detection',
-                'Inventory health score',
-                'Competitor demand estimation',
-                'Daily email summary reports'
-              ].map((feature, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, scale: 0.5 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, amount: 0.5 }}
-                  transition={{ delay: index * 0.05, type: "spring", stiffness: 150 }}
-                  className="flex items-center gap-2 p-3 bg-white dark:bg-gray-800 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-default"
-                  whileHover={{ scale: 1.05, y: -2 }}
-                >
-                  <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0" />
-                  <span className="text-sm text-gray-700 dark:text-gray-300">{feature}</span>
-                </motion.div>
-              ))}
+                  <span className="font-bold text-slate-900 tabular-nums">₹3,205.56</span>
+                </div>
+                <div className="flex justify-between items-center bg-slate-50 border border-slate-200 rounded-xl p-3">
+                  <div>
+                    <p className="font-bold text-slate-900">Tax Split (Intra-State)</p>
+                    <p className="text-xs text-slate-500">CGST 9% + SGST 9% + Sec 170 Rounding</p>
+                  </div>
+                  <span className="font-bold text-slate-900 tabular-nums">+₹577.44</span>
+                </div>
+                <div className="flex justify-between items-center pt-3 border-t border-dashed border-slate-300 text-base font-extrabold text-emerald-700">
+                  <span>Grand Total + Dynamic UPI QR</span>
+                  <span className="tabular-nums">₹3,783.00</span>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">
+                    58mm / 80mm Thermal
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">
+                    Delivery Challan (DC)
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">
+                    WhatsApp Share
+                  </span>
+                </div>
+              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
-      </section>
 
-      {/* ROI Calculator CTA */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-[rgb(var(--accent-primary))] to-[rgb(var(--accent-secondary))] text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 30 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-          >
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              How Much Cash Can You Recover?
-            </h2>
-            <p className="text-xl mb-8 opacity-90">
-              Use our ROI calculator to estimate potential savings
-            </p>
-            <Button
-              size="lg"
-              variant="secondary"
-              onClick={() => setShowROICalculator(true)}
-              className="bg-white text-[rgb(var(--accent-primary))] hover:bg-gray-100"
-            >
-              Calculate Your ROI
-            </Button>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-800">
-        <div className="max-w-3xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 30 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Frequently Asked Questions
-            </h2>
-          </motion.div>
-
-          <div className="space-y-4">
-            {[
-              { q: 'Is my data safe?', a: 'Yes, we use bank-grade encryption and never share your data with third parties.' },
-              { q: 'Do you support Amazon India?', a: 'Yes! We support Amazon India, Shopify, Flipkart, and WooCommerce.' },
-              { q: 'Can I cancel anytime?', a: 'Absolutely. No long-term contracts. Cancel with one click.' },
-            ].map((faq, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.8, y: 30 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: index * 0.1, duration: 0.4, ease: "easeOut" }}
-              >
-                <Card className="p-6 hover:shadow-md transition-all duration-300 hover:-translate-y-1">
-                  <h3 className="font-semibold text-gray-900 dark:text-white mb-2">{faq.q}</h3>
-                  <p className="text-gray-600 dark:text-gray-400">{faq.a}</p>
-                </Card>
-              </motion.div>
-            ))}
+        {/* Trust Strip */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+          <div className="bg-white border border-slate-200 rounded-xl p-4">
+            <p className="text-xl font-extrabold text-blue-600">10,000+ SKUs</p>
+            <p className="text-xs text-slate-600 mt-1">Sub-15ms FTS5 Brand, Size &amp; Alias Search</p>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-xl p-4">
+            <p className="text-xl font-extrabold text-blue-600">14 Reports</p>
+            <p className="text-xs text-slate-600 mt-1">GSTR-1 JSON, 3B Rule 88A, 2B Reconcile &amp; Tally XML</p>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-xl p-4">
+            <p className="text-xl font-extrabold text-blue-600">0 Cloud Lock</p>
+            <p className="text-xs text-slate-600 mt-1">Local WAL SQLite + Secondary Drive &amp; Cloud Mirror</p>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-xl p-4">
+            <p className="text-xl font-extrabold text-blue-600">6 Languages</p>
+            <p className="text-xs text-slate-600 mt-1">English, Hindi, Gujarati, Marathi, Tamil &amp; Telugu UI</p>
           </div>
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-900">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 30 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+      {/* Pain Points */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="max-w-2xl mb-8">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Built Around Real Counter &amp; Godown Pain Points
+          </h2>
+          <p className="text-slate-600 mt-2">
+            Generic accounting tools force shopkeepers to calculate loose meters manually and hide slow-moving stock in back godowns. SmartGodown solves the entire workflow natively.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {PAIN_POINTS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.title} className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs">
+                <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <h3 className="font-bold text-slate-900 mb-2">{item.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link
+            to="/features"
+            className="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 font-semibold text-sm text-slate-900"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
-              Ready to Free Your Cash?
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
-              Join 2,500+ sellers who have recovered over ₹50 crores
-            </p>
-            <Button size="lg" onClick={() => setShowTrialModal(true)} className="bg-[rgb(var(--accent-primary))] hover:bg-[rgb(var(--accent-primary))]/90 text-white">
-              Start Your Free Trial
-            </Button>
-          </motion.div>
+            Explore All 10 SmartGodown Modules →
+          </Link>
+          <Link
+            to="/calculator"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 font-semibold text-sm text-emerald-800"
+          >
+            <CalcIcon className="w-4 h-4" />
+            Try Free GST &amp; Wire Calculator
+          </Link>
         </div>
       </section>
 
-      {/* Trial Request Modal */}
-      <TrialModal open={showTrialModal} onClose={() => setShowTrialModal(false)} />
+      {/* Pricing Summary */}
+      <section id="pricing" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="max-w-2xl mb-8">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Simple, Honest Offline Licensing</h2>
+          <p className="text-slate-600 mt-2">
+            Start with a 14-day full-feature trial on your own Windows PC. Upgrade seamlessly without losing a single invoice or SKU.
+          </p>
+        </div>
 
-      {/* ROI Calculator Modal */}
-      <Dialog open={showROICalculator} onOpenChange={setShowROICalculator}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>ROI Calculator</DialogTitle>
-          </DialogHeader>
-          <div className="space-y-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
             <div>
-              <label className="block text-sm font-medium mb-2">Total Inventory Value (₹)</label>
-              <Input
-                type="number"
-                placeholder="e.g., 1000000"
-                value={inventoryValue}
-                onChange={(e) => setInventoryValue(e.target.value)}
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                Zero Risk
+              </span>
+              <h3 className="text-lg font-bold mt-3">14-Day Free Trial</h3>
+              <p className="text-3xl font-extrabold mt-2">
+                ₹0 <span className="text-xs font-medium text-slate-500">/ 14 days</span>
+              </p>
+              <ul className="mt-4 space-y-2 text-sm text-slate-600">
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Full Inventory, POS, Challans &amp; GST</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Import Excel/CSV catalog in 2 mins</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />No credit card or cloud login needed</li>
+              </ul>
+            </div>
+            <a
+              href={SITE_CONFIG.downloadUrl}
+              className="mt-6 w-full text-center py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm text-slate-900"
+            >
+              Download Free Trial
+            </a>
+          </div>
+
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
+                Single Counter
+              </span>
+              <h3 className="text-lg font-bold mt-3">Standard Retail</h3>
+              <p className="text-3xl font-extrabold mt-2">
+                ₹2,999 <span className="text-xs font-medium text-slate-500">/ year</span>
+              </p>
+              <ul className="mt-4 space-y-2 text-sm text-slate-600">
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Up to 3 Staff users &amp; 25,000 SKUs</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Fast GST POS, UPI QR &amp; 58/80mm PDF</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Cashbook, Expenses &amp; Galla Tally</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Auto backups + WhatsApp support</li>
+              </ul>
+            </div>
+            <a
+              href="#activate"
+              className="mt-6 w-full text-center py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm text-slate-900"
+            >
+              Get Standard License
+            </a>
+          </div>
+
+          <div className="bg-white border-2 border-blue-600 rounded-2xl p-6 shadow-lg flex flex-col justify-between">
+            <div>
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
+                Most Popular • ~₹14/day
+              </span>
+              <h3 className="text-lg font-bold mt-3">Distributor Pro</h3>
+              <p className="text-3xl font-extrabold mt-2">
+                ₹4,999 <span className="text-xs font-medium text-slate-500">/ year</span>
+              </p>
+              <ul className="mt-4 space-y-2 text-sm text-slate-600">
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />Up to 10 users &amp; 25,000+ SKUs</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />COIL+MTR, Godowns &amp; Challans</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />Contractor tiers &amp; Owner PIN lock</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />GSTR-1/2B/3B, e-Way &amp; Tally XML</li>
+              </ul>
+            </div>
+            <a
+              href="#activate"
+              className="mt-6 w-full text-center py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 font-bold text-sm text-white"
+            >
+              Get Distributor Pro
+            </a>
+          </div>
+
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                No Renewal
+              </span>
+              <h3 className="text-lg font-bold mt-3">Enterprise Lifetime</h3>
+              <p className="text-3xl font-extrabold mt-2">
+                ₹11,999 <span className="text-xs font-medium text-slate-500">one-time</span>
+              </p>
+              <ul className="mt-4 space-y-2 text-sm text-slate-600">
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Perpetual offline Ed25519 key</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Up to 25 users &amp; 100,000 SKUs</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Remote CSV / Tally XML migration</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />All future v1.x compliance updates</li>
+              </ul>
+            </div>
+            <a
+              href="#activate"
+              className="mt-6 w-full text-center py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 font-bold text-sm text-white"
+            >
+              Get Lifetime Key
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Self-Serve Activation */}
+      <section id="activate" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs">
+          <span className="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">
+            Cryptographic Offline Activation (Ed25519)
+          </span>
+          <h2 className="text-2xl font-extrabold text-slate-900 mt-3 mb-2">
+            Activate SmartGodown on Your Billing PC
+          </h2>
+          <p className="text-sm text-slate-600 mb-6 leading-relaxed">
+            1. Download &amp; install <strong>SmartGodown</strong> on your Windows PC. <br />
+            2. Open <strong>Settings → License</strong> and click <strong>Copy ID</strong> to copy your 32-character Machine ID. <br />
+            3. Submit your details below to receive your signed offline Base64 License Key on WhatsApp or Email.
+          </p>
+
+          <div className="grid sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-600 mb-1">Business / Shop Name</label>
+              <input
+                type="text"
+                value={actShop}
+                onChange={(e) => setActShop(e.target.value)}
+                placeholder="e.g. Mahalaxmi Electricals, Pune"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:border-blue-500"
               />
             </div>
-            {inventoryValue && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg"
+            <div>
+              <label className="block text-xs font-bold text-slate-600 mb-1">Email Address</label>
+              <input
+                type="email"
+                value={actEmail}
+                onChange={(e) => setActEmail(e.target.value)}
+                placeholder="owner@yourshop.in"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:border-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-600 mb-1">License Plan</label>
+              <select
+                value={actPlan}
+                onChange={(e) => setActPlan(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:border-blue-500"
               >
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
-                  Estimated Cash Recovery:
-                </p>
-                <p className="text-3xl font-bold text-green-600 dark:text-green-400">
-                  ₹{calculateROI()}
-                </p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                  Based on average 25% dead stock reduction
-                </p>
-              </motion.div>
-            )}
-            <Button onClick={() => setShowTrialModal(true)} className="w-full bg-[rgb(var(--accent-primary))] hover:bg-[rgb(var(--accent-primary))]/90 text-white">
-              Start Free Trial
-            </Button>
+                <option value="Standard Retail (Rs 2,999/yr)">Standard Retail — ₹2,999 / year</option>
+                <option value="Distributor Pro (Rs 4,999/yr)">Distributor Pro — ₹4,999 / year</option>
+                <option value="Enterprise Lifetime (Rs 11,999 one-time)">Enterprise Lifetime — ₹11,999 one-time</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-600 mb-1">32-Character Machine ID</label>
+              <input
+                type="text"
+                value={actMachine}
+                onChange={(e) => setActMachine(e.target.value)}
+                placeholder="Paste Machine ID (optional for demo)"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-slate-50 text-sm font-mono focus:bg-white focus:outline-none focus:border-blue-500"
+              />
+            </div>
           </div>
-        </DialogContent>
-      </Dialog>
 
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={buildWhatsAppUrl(buildActivationMessage())}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm"
+            >
+              <MessageCircle className="w-4 h-4" />
+              Send on WhatsApp ({SITE_CONFIG.phoneDisplay})
+            </a>
+            <a
+              href={`mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent('SmartGodown Offline License Request')}&body=${encodeURIComponent(buildActivationMessage())}`}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm"
+            >
+              <Send className="w-4 h-4" />
+              Request via Email
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyActivation}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold text-sm"
+            >
+              <Copy className="w-4 h-4" />
+              Copy Details
+            </button>
+          </div>
+        </div>
+      </section>
 
+      {/* FAQ */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+        <h2 className="text-2xl font-extrabold text-slate-900 mb-5">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {FAQS.map((item, idx) => (
+            <details
+              key={item.q}
+              open={idx === 0}
+              className="group bg-white border border-slate-200 rounded-xl p-4"
+            >
+              <summary className="font-bold text-slate-900 cursor-pointer flex justify-between items-center list-none">
+                <span>{item.q}</span>
+                <ChevronDown className="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform" />
+              </summary>
+              <p className="text-sm text-slate-600 mt-3 leading-relaxed">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

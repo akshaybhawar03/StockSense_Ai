@@ -1,0 +1,16 @@
+export const SITE_CONFIG = {
+  brandName: 'SmartGodown',
+  domain: 'https://smartgodown.in',
+  downloadUrl: '/downloads/SmartGodown-1.0.0-x64.exe',
+  screenshotsPdfUrl: '/assets/SmartGodown_All_Screenshots.pdf',
+  sampleCsvUrl: '/assets/sample-electrical-hardware.csv',
+  whatsappNumber: '919607275596',
+  phoneDisplay: '+91 96072 75596',
+  supportEmail: 'smartgodownindia@gmail.com',
+  city: 'Pune, Maharashtra, India',
+  version: 'v1.0.0 (Windows 10 / 11 x64)',
+} as const;
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}

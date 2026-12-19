@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
 import { Card } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
-import { Mail, Phone, MapPin, Send, Loader2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Loader2, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import emailjs from '@emailjs/browser';
+import { SITE_CONFIG, buildWhatsAppUrl } from '@/config/site';
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -14,7 +14,7 @@ export function Contact() {
     email: '',
     phone: '',
     subject: '',
-    message: ''
+    message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -23,294 +23,142 @@ export function Contact() {
     setIsSubmitting(true);
 
     try {
-      // Using the provided EmailJS credentials
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_95vlpkm";
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_0qa1oqq";
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "GVlBzWg1-Gt1lVbOq";
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_95vlpkm';
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_0qa1oqq';
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'GVlBzWg1-Gt1lVbOq';
 
       const templateParams = {
-        from_name: formData.name,       // Tumhare main email ke liye
-        reply_to: formData.email,       // Tumhare main email ke liye
-        phone: formData.phone,          // Tumhare main email ke liye
-        subject: formData.subject,      // Tumhare main email ke liye
-        message: formData.message,      // Tumhare main email ke liye
-        
-        // Niche wale Auto-Reply template ke liye hain jo tumne image me bheje:
-        name: formData.name,            // Hi {{name}} ke liye
-        title: formData.subject,        // request: "{{title}}" ke liye
-        email: formData.email           // Auto-reply bhejne ke liye (To: {{email}})
+        from_name: formData.name,
+        reply_to: formData.email,
+        phone: formData.phone,
+        subject: formData.subject,
+        message: formData.message,
+        name: formData.name,
+        title: formData.subject,
+        email: formData.email,
       };
 
       await emailjs.send(serviceId, templateId, templateParams, publicKey);
-      
-      toast.success('Message sent successfully! We\'ll get back to you soon.');
+      toast.success("Message sent successfully! We'll get back to you soon.");
       setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
     } catch (error) {
       console.error('EmailJS Error:', error);
-      toast.error('Failed to send message. Please try again later.');
+      toast.error('Failed to send message. Please reach us directly on WhatsApp or email.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   return (
-    <div className="min-h-screen pt-12 pb-12">
-      {/* Hero */}
-      <section className="px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 py-12">
-        <div className="max-w-7xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
-              Get in Touch
-            </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-              Have questions? We're here to help. Reach out and we'll respond within 24 hours.
-            </p>
-          </motion.div>
+    <div className="min-h-screen bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">
+            Get in Touch with SmartGodown
+          </h1>
+          <p className="text-slate-600">
+            Book an on-site Pune shop demo, request a Machine-ID license key, or ask about CA / Hardware Dealer partnerships.
+          </p>
         </div>
-      </section>
 
-      {/* Contact Section */}
-      <section className="px-4 sm:px-6 lg:px-8 pb-20 bg-white dark:bg-gray-900">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-3 gap-8">
-            {/* Contact Info text removed for brevity... I will put it all below */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="lg:col-span-1"
-            >
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-                Contact Information
-              </h2>
-              <div className="space-y-6">
-                <Card className="p-6 hover:shadow-lg transition-shadow">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[rgb(var(--accent-primary))]/20 to-[rgb(var(--accent-secondary))]/20 flex items-center justify-center flex-shrink-0">
-                      <Mail className="w-6 h-6 text-[rgb(var(--accent-primary))]" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Email</h3>
-                      <a href="mailto:smartgodownindia@gmail.com" className="text-gray-600 dark:text-gray-400 hover:text-[rgb(var(--accent-primary))]">
-                        smartgodownindia@gmail.com
-                      </a>
-                    </div>
-                  </div>
-                </Card>
-
-                <Card className="p-6 hover:shadow-lg transition-shadow">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[rgb(var(--accent-primary))]/20 to-[rgb(var(--accent-secondary))]/20 flex items-center justify-center flex-shrink-0">
-                      <Phone className="w-6 h-6 text-[rgb(var(--accent-primary))]" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Phone</h3>
-                      <a href="tel:+919607275596" className="text-gray-600 dark:text-gray-400 hover:text-[rgb(var(--accent-primary))]">
-                        +91 96072 75596
-                      </a>
-                    </div>
-                  </div>
-                </Card>
-
-                <Card className="p-6 hover:shadow-lg transition-shadow">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[rgb(var(--accent-primary))]/20 to-[rgb(var(--accent-secondary))]/20 flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-6 h-6 text-[rgb(var(--accent-primary))]" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Office</h3>
-                      <p className="text-gray-600 dark:text-gray-400">
-                        Pune, Maharashtra<br />
-                        India
-                      </p>
-                    </div>
-                  </div>
-                </Card>
+        <div className="grid lg:grid-cols-3 gap-8">
+          <div className="space-y-4">
+            <Card className="p-5 bg-white border border-slate-200">
+              <div className="flex items-start gap-4">
+                <div className="w-11 h-11 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-slate-900">Email</h3>
+                  <a href={`mailto:${SITE_CONFIG.supportEmail}`} className="text-sm text-slate-600 hover:text-blue-600 break-all">
+                    {SITE_CONFIG.supportEmail}
+                  </a>
+                </div>
               </div>
+            </Card>
 
-              <Card className="p-6 mt-6 bg-gradient-to-br from-[rgb(var(--accent-primary))]/10 to-[rgb(var(--accent-secondary))]/10 border-2 border-[rgb(var(--accent-primary))]/20">
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
-                  Business Hours
-                </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Platform Access: 24/7, 365 Days<br />
-                  Email Support: 24/7<br />
-                  Expected Response Time: Within 24 hours
-                </p>
-              </Card>
-            </motion.div>
-
-            {/* Contact Form */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="lg:col-span-2"
-            >
-              <Card className="p-8">
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-                  Send us a Message
-                </h2>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Name *
-                      </label>
-                      <Input
-                        type="text"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="Your full name"
-                        disabled={isSubmitting}
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Email *
-                      </label>
-                      <Input
-                        type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="your@email.com"
-                        disabled={isSubmitting}
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Phone
-                      </label>
-                      <Input
-                        type="tel"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        disabled={isSubmitting}
-                        placeholder="+91 98765 43210"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Subject *
-                      </label>
-                      <Input
-                        type="text"
-                        name="subject"
-                        value={formData.subject}
-                        onChange={handleChange}
-                        disabled={isSubmitting}
-                        placeholder="How can we help?"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      Message *
-                    </label>
-                    <Textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      disabled={isSubmitting}
-                      placeholder="Tell us more about your inquiry..."
-                      rows={6}
-                      required
-                    />
-                  </div>
-
-                  <Button 
-                    type="submit" 
-                    size="lg"
-                    disabled={isSubmitting}
-                    className="w-full bg-[rgb(var(--accent-primary))] hover:bg-[rgb(var(--accent-primary))]/90 text-white gap-2"
+            <Card className="p-5 bg-white border border-slate-200">
+              <div className="flex items-start gap-4">
+                <div className="w-11 h-11 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                  <Phone className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-slate-900">Phone &amp; WhatsApp</h3>
+                  <a href={`tel:+${SITE_CONFIG.whatsappNumber}`} className="text-sm text-slate-600 hover:text-blue-600 block">
+                    {SITE_CONFIG.phoneDisplay}
+                  </a>
+                  <a
+                    href={buildWhatsAppUrl('Namaste! I want to schedule a SmartGodown demo.')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 mt-2 text-xs font-bold text-emerald-700 hover:underline"
                   >
-                    {isSubmitting ? (
-                        <>
-                            <Loader2 className="w-5 h-5 animate-spin" />
-                            Sending...
-                        </>
-                    ) : (
-                        <>
-                            <Send className="w-5 h-5" />
-                            Send Message
-                        </>
-                    )}
-                  </Button>
-                </form>
-              </Card>
-            </motion.div>
+                    <MessageCircle className="w-3.5 h-3.5" /> Chat directly on WhatsApp →
+                  </a>
+                </div>
+              </div>
+            </Card>
+
+            <Card className="p-5 bg-white border border-slate-200">
+              <div className="flex items-start gap-4">
+                <div className="w-11 h-11 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-slate-900">Office</h3>
+                  <p className="text-sm text-slate-600">{SITE_CONFIG.city}</p>
+                </div>
+              </div>
+            </Card>
+
+            <Card className="p-5 bg-blue-50 border border-blue-200">
+              <h3 className="font-bold text-slate-900 text-sm mb-1">Field Demos &amp; Onboarding</h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                On-site Pune wholesale shop demos available weekdays 2:00 PM – 4:30 PM. Remote AnyDesk / WhatsApp support across India within 24 hours.
+              </p>
+            </Card>
+          </div>
+
+          <div className="lg:col-span-2">
+            <Card className="p-6 sm:p-8 bg-white border border-slate-200">
+              <h2 className="text-xl font-bold text-slate-900 mb-5">Send us a Message</h2>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">Name *</label>
+                    <Input name="name" value={formData.name} onChange={handleChange} placeholder="Your full name" disabled={isSubmitting} required />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">Email *</label>
+                    <Input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="your@email.com" disabled={isSubmitting} required />
+                  </div>
+                </div>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">Phone / WhatsApp</label>
+                    <Input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="+91 96072 75596" disabled={isSubmitting} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">Subject *</label>
+                    <Input name="subject" value={formData.subject} onChange={handleChange} placeholder="Demo / License / CA Partnership" disabled={isSubmitting} required />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 mb-1">Message *</label>
+                  <Textarea name="message" value={formData.message} onChange={handleChange} placeholder="Tell us your trade (Electrical / Hardware / Plumbing) and city..." rows={5} disabled={isSubmitting} required />
+                </div>
+                <Button type="submit" disabled={isSubmitting} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold gap-2 py-5">
+                  {isSubmitting ? <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</> : <><Send className="w-4 h-4" /> Send Message</>}
+                </Button>
+              </form>
+            </Card>
           </div>
         </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="px-4 sm:px-6 lg:px-8 py-20 bg-gray-50 dark:bg-gray-800">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Common Questions
-            </h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {[
-              {
-                q: 'How quickly will I get a response?',
-                a: 'We typically respond within 24 hours during business days.'
-              },
-              {
-                q: 'Do you offer phone support?',
-                a: 'Yes! Growth and Pro plan users get priority phone support.'
-              },
-              {
-                q: 'Can I schedule a demo?',
-                a: 'Absolutely! Visit our Demo page to book a personalized walkthrough.'
-              },
-              {
-                q: 'Where is your office located?',
-                a: 'Our headquarters is in Bangalore, India. We serve customers globally.'
-              }
-            ].map((faq, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <Card className="p-6 h-full">
-                  <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
-                    {faq.q}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-400">
-                    {faq.a}
-                  </p>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      </div>
     </div>
   );
 }

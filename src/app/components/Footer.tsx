@@ -1,95 +1,98 @@
 import { Link } from 'react-router';
-import { Linkedin, Mail } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { Mail, Phone, MessageCircle } from 'lucide-react';
+import { SITE_CONFIG, buildWhatsAppUrl } from '@/config/site';
 
 export function Footer() {
-  const { t } = useLanguage();
-
   return (
-    <footer className="bg-gray-50 dark:bg-gray-900 border-t dark:border-gray-800">
+    <footer className="bg-slate-900 text-slate-300 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Logo & Tagline */}
-          <div className="col-span-1 md:col-span-2">
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[rgb(var(--accent-primary))] to-[rgb(var(--accent-secondary))] flex items-center justify-center">
-                <span className="text-white font-bold text-lg">SG</span>
-              </div>
-              <span className="font-bold text-xl text-gray-900 dark:text-white">
-                SmartGodown
-              </span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div>
+            <div className="flex items-center space-x-2.5 mb-3">
+              <img
+                src="/logos/main-logo.jpeg"
+                alt="SmartGodown Logo"
+                className="w-9 h-9 rounded-lg object-contain bg-white p-0.5"
+              />
+              <span className="font-extrabold text-lg text-white">SmartGodown</span>
             </div>
-            <p className="text-gray-600 dark:text-gray-400 mb-4">
-              {t('footer.built')}
+            <p className="text-xs text-slate-400 leading-relaxed mb-4">
+              Offline-first GST Billing, Multi-Unit (COIL+MTR) Inventory &amp; Godown ERP engineered in Pune for Indian distributors &amp; retail counters.
             </p>
-            <div className="flex space-x-4">
+            <div className="space-y-1.5 text-xs">
               <a
-                href="#"
-                className="p-2 rounded-lg bg-gray-200 dark:bg-gray-800 hover:bg-[rgb(var(--accent-primary))]/10 transition-colors"
+                href={`mailto:${SITE_CONFIG.supportEmail}`}
+                className="flex items-center gap-2 text-slate-300 hover:text-white"
               >
-                <Linkedin className="w-5 h-5 text-gray-700 dark:text-gray-300" />
+                <Mail className="w-3.5 h-3.5 text-blue-400" />
+                {SITE_CONFIG.supportEmail}
               </a>
               <a
-                href="#"
-                className="p-2 rounded-lg bg-gray-200 dark:bg-gray-800 hover:bg-[rgb(var(--accent-primary))]/10 transition-colors"
+                href={`tel:+${SITE_CONFIG.whatsappNumber}`}
+                className="flex items-center gap-2 text-slate-300 hover:text-white"
               >
-                <Mail className="w-5 h-5 text-gray-700 dark:text-gray-300" />
+                <Phone className="w-3.5 h-3.5 text-emerald-400" />
+                {SITE_CONFIG.phoneDisplay}
               </a>
             </div>
           </div>
 
-          {/* Company */}
           <div>
-            <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Company</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/about" className="text-gray-600 dark:text-gray-400 hover:text-[rgb(var(--accent-primary))]">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link to="/features" className="text-gray-600 dark:text-gray-400 hover:text-[rgb(var(--accent-primary))]">
-                  Features
-                </Link>
-              </li>
-              <li>
-                <Link to="/pricing" className="text-gray-600 dark:text-gray-400 hover:text-[rgb(var(--accent-primary))]">
-                  Pricing
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="text-gray-600 dark:text-gray-400 hover:text-[rgb(var(--accent-primary))]">
-                  Contact
-                </Link>
-              </li>
+            <h3 className="font-bold text-white text-sm mb-3">Product</h3>
+            <ul className="space-y-2 text-xs">
+              <li><Link to="/features" className="hover:text-white">All 10 Modules</Link></li>
+              <li><Link to="/pricing" className="hover:text-white">Offline Pricing</Link></li>
+              <li><Link to="/guide" className="hover:text-white">Setup &amp; User Guide</Link></li>
+              <li><Link to="/calculator" className="hover:text-white">Free GST &amp; Wire Calculator</Link></li>
+              <li><Link to="/compare" className="hover:text-white">SmartGodown vs Tally</Link></li>
             </ul>
           </div>
 
-          {/* Legal */}
           <div>
-            <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Legal</h3>
-            <ul className="space-y-2">
+            <h3 className="font-bold text-white text-sm mb-3">Resources</h3>
+            <ul className="space-y-2 text-xs">
               <li>
-                <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-[rgb(var(--accent-primary))]">
-                  Privacy Policy
+                <a href={SITE_CONFIG.downloadUrl} className="hover:text-white">
+                  Download Windows Trial (.exe)
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-[rgb(var(--accent-primary))]">
-                  Terms of Service
+                <a href={SITE_CONFIG.screenshotsPdfUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                  24-Screen Feature Tour (PDF)
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-[rgb(var(--accent-primary))]">
-                  Cookie Policy
+                <a href={SITE_CONFIG.sampleCsvUrl} download className="hover:text-white">
+                  Sample Electrical/Hardware CSV
                 </a>
               </li>
+              <li><Link to="/#activate" className="hover:text-white">Machine-ID Activation</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-bold text-white text-sm mb-3">Support &amp; Legal</h3>
+            <ul className="space-y-2 text-xs">
+              <li><Link to="/contact" className="hover:text-white">Contact &amp; Book Demo</Link></li>
+              <li>
+                <a
+                  href={buildWhatsAppUrl('Namaste! I need help with SmartGodown Offline ERP.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" /> WhatsApp Support
+                </a>
+              </li>
+              <li><Link to="/privacy" className="hover:text-white">Privacy Policy</Link></li>
+              <li><Link to="/terms" className="hover:text-white">License Terms</Link></li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t dark:border-gray-800 text-center text-gray-600 dark:text-gray-400">
-          <p>&copy; {new Date().getFullYear()} SmartGodown. All rights reserved.</p>
+        <div className="mt-10 pt-6 border-t border-slate-800 flex flex-wrap justify-between items-center gap-2 text-xs text-slate-400">
+          <span>© {new Date().getFullYear()} SmartGodown ({SITE_CONFIG.city}). All rights reserved.</span>
+          <span>100% Local SQLite Storage on Windows</span>
         </div>
       </div>
     </footer>
