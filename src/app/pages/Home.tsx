@@ -141,6 +141,12 @@ export function Home() {
             <p className="text-xs text-slate-500">
               14-Day Free Trial (Full Features) • {SITE_CONFIG.version} • Local SQLite + Auto Backup Mirroring
             </p>
+            <div className="inline-flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 max-w-xl">
+              <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+              <span>
+                <strong>Windows SmartScreen Tip:</strong> If Windows shows <em>&ldquo;Windows protected your PC&rdquo;</em> when opening the installer, click <strong>More info → Run anyway</strong> to install safely (100% offline local app).
+              </span>
+            </div>
           </div>
 
           {/* Interactive POS Counter Card Preview */}

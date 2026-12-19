@@ -35,6 +35,9 @@ export function Pricing() {
             >
               <Download className="w-4 h-4" /> Download .exe
             </a>
+            <p className="mt-2 text-[11px] text-slate-500 text-center">
+              If SmartScreen prompts: More info → Run anyway
+            </p>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">

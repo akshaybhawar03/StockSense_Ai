@@ -102,7 +102,7 @@ export function Features() {
           One lightweight Windows application covering everything from barcode counter billing and godown stock transfers to CA-ready GST filings and daily drawer cash tallying.
         </p>
 
-        <div className="flex flex-wrap gap-3 mb-10">
+        <div className="flex flex-wrap gap-3 mb-4">
           <a
             href={SITE_CONFIG.downloadUrl}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm"
@@ -128,6 +128,9 @@ export function Features() {
             Download Sample Electrical CSV
           </a>
         </div>
+        <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3.5 py-2 mb-8 max-w-2xl">
+          <strong>Windows Install Tip:</strong> If Windows SmartScreen pops up on first launch, click <strong>More info → Run anyway</strong>.
+        </p>
 
         <div className="grid md:grid-cols-2 gap-5">
           {MODULES.map((mod) => (
