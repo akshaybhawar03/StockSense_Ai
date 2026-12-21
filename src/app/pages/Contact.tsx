@@ -149,7 +149,7 @@ export function Contact() {
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-600 mb-1">Phone / WhatsApp</label>
-                    <Input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="+91 96072 75596" disabled={isSubmitting} />
+                    <Input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder={SITE_CONFIG.phoneDisplay} disabled={isSubmitting} />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-600 mb-1">Subject *</label>

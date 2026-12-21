@@ -1,5 +1,5 @@
 import { MessageCircle } from 'lucide-react';
-import { buildWhatsAppUrl } from '@/config/site';
+import { SITE_CONFIG, buildWhatsAppUrl } from '@/config/site';
 import { trackEvent } from '@/lib/analytics';
 
 export function WhatsAppButton() {
@@ -17,7 +17,7 @@ export function WhatsAppButton() {
       type="button"
       onClick={handleClick}
       aria-label="Chat on WhatsApp"
-      title="Chat on WhatsApp (+91 96072 75596)"
+      title={`Chat on WhatsApp (${SITE_CONFIG.phoneDisplay})`}
       className="fixed bottom-6 right-6 z-50 bg-emerald-600 hover:bg-emerald-700 text-white p-3.5 rounded-full shadow-lg transition-transform hover:scale-105 cursor-pointer"
     >
       <MessageCircle className="w-6 h-6" />
