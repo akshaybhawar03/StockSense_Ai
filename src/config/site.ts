@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   brandName: 'SmartGodown',
   domain: 'https://smartgodown.in',
-  downloadUrl: '/downloads/SmartGodown-1.0.0-x64.exe',
+  downloadUrl: '/downloads/SmartGodown-1.0.0-x64.exe?v=2',
   screenshotsPdfUrl: '/assets/SmartGodown_All_Screenshots.pdf',
   sampleCsvUrl: '/assets/sample-electrical-hardware.csv',
   whatsappNumber: '919607275596',
