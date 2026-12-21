@@ -7,6 +7,8 @@ import { Mail, Phone, MapPin, Send, Loader2, MessageCircle } from 'lucide-react'
 import { toast } from 'sonner';
 import emailjs from '@emailjs/browser';
 import { SITE_CONFIG, buildWhatsAppUrl } from '@/config/site';
+import { SeoHead } from '@/app/components/SeoHead';
+import { trackEvent } from '@/lib/analytics';
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -55,6 +57,11 @@ export function Contact() {
 
   return (
     <div className="min-h-screen bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
+      <SeoHead
+        title="Contact & Book Shop Demo (Pune & India) | SmartGodown"
+        description="Book a live SmartGodown offline GST billing demo in Pune or over AnyDesk, request Machine-ID activation, or partner as a CA / GST consultant."
+        canonicalPath="/contact"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">
@@ -95,6 +102,7 @@ export function Contact() {
                     href={buildWhatsAppUrl('Namaste! I want to schedule a SmartGodown demo.')}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('whatsapp_click', { location: 'contact_card' })}
                     className="inline-flex items-center gap-1.5 mt-2 text-xs font-bold text-emerald-700 hover:underline"
                   >
                     <MessageCircle className="w-3.5 h-3.5" /> Chat directly on WhatsApp →
@@ -109,8 +117,9 @@ export function Contact() {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900">Office</h3>
-                  <p className="text-sm text-slate-600">{SITE_CONFIG.city}</p>
+                  <h3 className="font-bold text-slate-900">{SITE_CONFIG.legalEntity}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{SITE_CONFIG.address}</p>
+                  <p className="text-xs text-slate-500 mt-1">GST Status: {SITE_CONFIG.gstStatus}</p>
                 </div>
               </div>
             </Card>

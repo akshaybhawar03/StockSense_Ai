@@ -1,9 +1,16 @@
 import { Link } from 'react-router';
 import { SITE_CONFIG } from '@/config/site';
+import { SeoHead } from '@/app/components/SeoHead';
+import { trackEvent } from '@/lib/analytics';
 
 export function HowItWorks() {
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
+      <SeoHead
+        title="Installation, SmartScreen & Setup Guide (5-Min Windows Setup) | SmartGodown"
+        description="Step-by-step guide to install SmartGodown on Windows 10/11, pass Windows SmartScreen safely, import your Excel catalog in 2 minutes, and configure UPI QR & backups."
+        canonicalPath="/guide"
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div>
           <span className="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">
@@ -23,7 +30,11 @@ export function HowItWorks() {
             <li><strong>OS:</strong> Windows 10 or Windows 11 (64-bit) • Minimum 4 GB RAM • 500 MB free disk space.</li>
             <li>
               <strong>Step 1:</strong>{' '}
-              <a href={SITE_CONFIG.downloadUrl} className="text-blue-600 font-semibold underline">
+              <a
+                href={SITE_CONFIG.downloadUrl}
+                onClick={() => trackEvent('trial_download', { location: 'guide_step1' })}
+                className="text-blue-600 font-semibold underline"
+              >
                 Download SmartGodown-1.0.0-x64.exe
               </a>.
             </li>

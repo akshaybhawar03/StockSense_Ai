@@ -1,6 +1,8 @@
 import { Link } from 'react-router';
 import { Download, FileText, FileSpreadsheet } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
+import { SeoHead } from '@/app/components/SeoHead';
+import { trackEvent } from '@/lib/analytics';
 
 const MODULES = [
   {
@@ -91,6 +93,11 @@ const MODULES = [
 export function Features() {
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
+      <SeoHead
+        title="All 10 Offline ERP Modules — POS, Godown Stock, Delivery Challans & GST | SmartGodown"
+        description="Explore all 10 SmartGodown desktop modules: 2 COIL + 15 MTR billing, Multi-Godown transfers, Delivery Challans, Cashbook Galla Tally, GSTR-1/2B/3B JSON & Tally XML."
+        canonicalPath="/features"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">
           Complete Offline Desktop Architecture
@@ -105,6 +112,7 @@ export function Features() {
         <div className="flex flex-wrap gap-3 mb-4">
           <a
             href={SITE_CONFIG.downloadUrl}
+            onClick={() => trackEvent('trial_download', { location: 'features_page' })}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm"
           >
             <Download className="w-4 h-4" />
@@ -114,6 +122,7 @@ export function Features() {
             href={SITE_CONFIG.screenshotsPdfUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('pdf_tour_open', { location: 'features_page' })}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm"
           >
             <FileText className="w-4 h-4" />

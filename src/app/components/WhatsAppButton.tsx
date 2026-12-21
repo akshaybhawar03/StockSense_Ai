@@ -1,8 +1,10 @@
 import { MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '@/config/site';
+import { trackEvent } from '@/lib/analytics';
 
 export function WhatsAppButton() {
   const handleClick = () => {
+    trackEvent('whatsapp_click', { location: 'floating_button' });
     window.open(
       buildWhatsAppUrl('Namaste! I visited smartgodown.in and want a 14-day trial / demo of SmartGodown Offline ERP.'),
       '_blank',

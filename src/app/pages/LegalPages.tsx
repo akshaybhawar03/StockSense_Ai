@@ -1,12 +1,18 @@
 import { SITE_CONFIG } from '@/config/site';
+import { SeoHead } from '@/app/components/SeoHead';
 
 export function PrivacyPolicy() {
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
+      <SeoHead
+        title="Privacy Policy | SmartGodown by Thinkstacktechnologies"
+        description="Read how SmartGodown keeps 100% of billing, stock, and customer data locally on your Windows PC. Operated by Thinkstacktechnologies, Pune."
+        canonicalPath="/privacy"
+      />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <h1 className="text-3xl font-extrabold">Privacy Policy</h1>
         <p className="text-sm text-slate-600">
-          Effective Date: December 2026 • Applies to SmartGodown Desktop Software &amp; smartgodown.in
+          Effective Date: December 2026 • Operated by <strong>{SITE_CONFIG.legalEntity}</strong> ({SITE_CONFIG.address}) • GST Registration: {SITE_CONFIG.gstStatus}
         </p>
 
         <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-2">
@@ -41,10 +47,15 @@ export function PrivacyPolicy() {
 export function TermsOfService() {
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
+      <SeoHead
+        title="Software License & Commercial Terms | SmartGodown"
+        description="Commercial license terms for SmartGodown 14-day free trial, Standard Retail, Distributor Pro, and Enterprise Lifetime plans by Thinkstacktechnologies."
+        canonicalPath="/terms"
+      />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <h1 className="text-3xl font-extrabold">Software License &amp; Commercial Terms</h1>
         <p className="text-sm text-slate-600">
-          Applies to SmartGodown Desktop Trial, Annual &amp; Perpetual Offline Licenses.
+          Issued by <strong>{SITE_CONFIG.legalEntity}</strong>, {SITE_CONFIG.address} • GST Status: {SITE_CONFIG.gstStatus}.
         </p>
 
         <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-2">

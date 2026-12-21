@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Link } from 'react-router';
-import { Download } from 'lucide-react';
+import { Download, ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
+import { SeoHead } from '@/app/components/SeoHead';
+import { trackEvent } from '@/lib/analytics';
 
 function formatINR(value: number): string {
   return '₹' + value.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -24,6 +26,14 @@ export function Calculator() {
   const [unitGst, setUnitGst] = useState(18);
   const [unitDisc, setUnitDisc] = useState(0);
 
+  const usedToolsRef = useRef<{ gst: boolean; coil_meter: boolean }>({ gst: false, coil_meter: false });
+  const markCalculatorUse = (tool: 'gst' | 'coil_meter') => {
+    if (!usedToolsRef.current[tool]) {
+      usedToolsRef.current[tool] = true;
+      trackEvent('calculator_use', { tool });
+    }
+  };
+
   // GST math
   const totalRate = Math.max(0, gstRate) + Math.max(0, cessRate);
   const taxable = gstMode === 'incl' && totalRate > 0 ? gstAmount / (1 + totalRate / 100) : gstAmount;
@@ -44,6 +54,11 @@ export function Calculator() {
 
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
+      <SeoHead
+        title="Free GST & Wire (Coil + Meter) Calculator for Indian Distributors | SmartGodown"
+        description="Calculate exact CGST/SGST/IGST splits (Inclusive or Exclusive + Sec 170 rounding) and Coil + Loose Meter / Box + Piece pricing instantly in your browser."
+        canonicalPath="/calculator"
+      />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
           Free Distributor Utility — No Login Needed
@@ -51,15 +66,34 @@ export function Calculator() {
         <h1 className="text-3xl sm:text-4xl font-extrabold mt-3 mb-2">
           Free GST &amp; Electrical Wire (Coil + Meter) Calculator
         </h1>
-        <p className="text-slate-600 max-w-3xl mb-8">
+        <p className="text-slate-600 max-w-3xl mb-5">
           Calculate exact CGST/SGST/IGST splits (Exclusive or Tax-Inclusive reverse math with Section 170 rounding) and mixed{' '}
           <code className="bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded text-xs">COIL + MTR</code> /{' '}
           <code className="bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded text-xs">BOX + PCS</code> totals right in your browser.
         </p>
 
+        {/* Clear 14-Day Free Trial Banner */}
+        <div className="mb-8 bg-blue-50 border border-blue-200 rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-sm font-bold text-slate-900">
+              Tired of calculating 2 COIL + 15 MTR bills manually at the counter?
+            </p>
+            <p className="text-xs text-slate-600">
+              Try SmartGodown Offline Windows ERP free for 14 days — auto-deducts coils/meters, prints Dynamic UPI QR &amp; exports Tally XML.
+            </p>
+          </div>
+          <a
+            href={SITE_CONFIG.downloadUrl}
+            onClick={() => trackEvent('trial_download', { location: 'calculator_top_banner' })}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs shrink-0"
+          >
+            <Download className="w-3.5 h-3.5" /> Start 14-Day Free Trial <ArrowRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
         <div className="grid md:grid-cols-2 gap-6">
           {/* Card 1 */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs" onChange={() => markCalculatorUse('gst')}>
             <h2 className="text-lg font-bold mb-4">1. Indian GST Tax &amp; Split Calculator</h2>
             <div className="grid grid-cols-2 gap-3 mb-3">
               <div>
@@ -184,7 +218,7 @@ export function Calculator() {
           </div>
 
           {/* Card 2 */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs" onChange={() => markCalculatorUse('coil_meter')}>
             <h2 className="text-lg font-bold mb-4">2. Coil + Loose Meter / Box + Piece Calculator</h2>
             <div className="grid grid-cols-2 gap-3 mb-3">
               <div>
@@ -299,6 +333,7 @@ export function Calculator() {
           <div className="flex flex-wrap gap-3">
             <a
               href={SITE_CONFIG.downloadUrl}
+              onClick={() => trackEvent('trial_download', { location: 'calculator_bottom_cta' })}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 font-bold text-sm"
             >
               <Download className="w-4 h-4" /> Download 14-Day Trial

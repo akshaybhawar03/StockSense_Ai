@@ -1,10 +1,17 @@
 import { Link } from 'react-router';
 import { CheckCircle2, Download, MessageCircle } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '@/config/site';
+import { SeoHead } from '@/app/components/SeoHead';
+import { trackEvent } from '@/lib/analytics';
 
 export function Pricing() {
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
+      <SeoHead
+        title="SmartGodown Offline Pricing — ₹2,999/yr to ₹11,999 Lifetime | Windows GST ERP"
+        description="Transparent offline Windows billing & inventory ERP plans: 14-day free trial ₹0, Standard Retail ₹2,999/yr, Distributor Pro ₹4,999/yr, Enterprise Lifetime ₹11,999."
+        canonicalPath="/pricing"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">
           Transparent Offline Pricing • Zero Per-Invoice Fees
@@ -31,6 +38,7 @@ export function Pricing() {
             </div>
             <a
               href={SITE_CONFIG.downloadUrl}
+              onClick={() => trackEvent('trial_download', { location: 'pricing_free_card' })}
               className="mt-6 inline-flex justify-center items-center gap-2 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm"
             >
               <Download className="w-4 h-4" /> Download .exe
@@ -118,6 +126,7 @@ export function Pricing() {
             href={buildWhatsAppUrl('Hi SmartGodown team, I want details on Paid License / Done-For-You Setup.')}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', { location: 'pricing_setup_banner' })}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm"
           >
             <MessageCircle className="w-4 h-4" /> Talk on WhatsApp

@@ -14,9 +14,38 @@ import {
   ReceiptIndianRupee,
   Lock,
   ChevronDown,
+  Smartphone,
+  ArrowRight,
+  Monitor,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { SITE_CONFIG, buildWhatsAppUrl } from '@/config/site';
+import { SeoHead } from '@/app/components/SeoHead';
+import { trackEvent, buildSendToPcWhatsAppUrl } from '@/lib/analytics';
+
+const APP_PREVIEWS = [
+  {
+    id: 'pos',
+    label: '2 COIL + 15 MTR & UPI QR',
+    src: '/screenshots/pos-coil-mtr-upi.png',
+    alt: 'SmartGodown POS billing 2 COIL + 15 MTR deducting 195 MTR with CGST, SGST and Dynamic UPI QR',
+    caption: 'Live billing screen: 2 COIL + 15 MTR auto-converts to 195 MTR with Dynamic UPI QR and CGST/SGST split.',
+  },
+  {
+    id: 'dashboard',
+    label: 'Business Overview',
+    src: '/screenshots/dashboard-overview.png',
+    alt: 'SmartGodown Business Overview dashboard with live sales, stock valuation and category charts',
+    caption: 'Live shop dashboard: Today’s Sales, Monthly Revenue, Stock Valuation, Dead Stock alerts & Category breakdown.',
+  },
+  {
+    id: 'inventory',
+    label: 'Multi-Unit Stock',
+    src: '/screenshots/inventory-multiunit.png',
+    alt: 'SmartGodown multi-unit inventory table showing 22 COIL + 75 MTR remaining stock',
+    caption: 'Multi-unit stock automatically tracks remaining coils + loose meters (22 COIL + 75 MTR) after every bill.',
+  },
+] as const;
 
 const PAIN_POINTS = [
   {
@@ -75,6 +104,9 @@ export function Home() {
   const [actEmail, setActEmail] = useState('');
   const [actPlan, setActPlan] = useState('Distributor Pro (Rs 4,999/yr)');
   const [actMachine, setActMachine] = useState('');
+  const [activeShot, setActiveShot] = useState<(typeof APP_PREVIEWS)[number]['id']>('pos');
+
+  const currentPreview = APP_PREVIEWS.find((p) => p.id === activeShot) ?? APP_PREVIEWS[0];
 
   const buildActivationMessage = () => {
     const shop = actShop.trim() || 'My Shop';
@@ -94,10 +126,15 @@ export function Home() {
 
   return (
     <div className="bg-[#F4F6F9] text-slate-900">
+      <SeoHead
+        title="Electrical Shop Billing Software (COIL + MTR) | Offline GST ERP — SmartGodown"
+        description="100% offline Windows GST billing, COIL + MTR multi-unit stock, Delivery Challans, Dynamic UPI QR & CA-ready Tally XML for Indian Electrical & Hardware shops. Free 14-day trial."
+        canonicalPath="/"
+      />
       {/* Hero */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12">
-        <div className="grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-5">
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-6 space-y-5">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">
               100% Offline Windows Desktop ERP • Built for Indian Wholesalers &amp; Shops
             </span>
@@ -114,6 +151,7 @@ export function Home() {
             <div className="flex flex-wrap gap-3 pt-1">
               <a
                 href={SITE_CONFIG.downloadUrl}
+                onClick={() => trackEvent('trial_download', { location: 'hero' })}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition-colors"
               >
                 <Download className="w-4 h-4" />
@@ -123,6 +161,7 @@ export function Home() {
                 href={SITE_CONFIG.screenshotsPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('pdf_tour_open', { location: 'hero' })}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-colors"
               >
                 <FileText className="w-4 h-4" />
@@ -132,74 +171,134 @@ export function Home() {
                 href={buildWhatsAppUrl('Namaste! I want a demo / 14-day free trial of SmartGodown Offline ERP.')}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { location: 'hero' })}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-semibold text-sm transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-emerald-600" />
                 Chat on WhatsApp
               </a>
             </div>
+
+            {/* Mobile-to-PC Capture Banner (visible on phone viewports) */}
+            <div className="sm:hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-2.5">
+              <div className="flex items-center gap-2 text-emerald-900 font-bold text-sm">
+                <Smartphone className="w-4 h-4 text-emerald-700 shrink-0" />
+                Viewing on Mobile? Open Later on Your Shop PC!
+              </div>
+              <p className="text-xs text-emerald-800 leading-relaxed">
+                SmartGodown runs on Windows 10/11 PCs. Send the trial link to your WhatsApp now so you can click and install on your shop computer cleanly.
+              </p>
+              <a
+                href={buildSendToPcWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { location: 'hero_mobile_send_to_pc' })}
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-xs"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Send Trial Link to My WhatsApp / PC
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+
             <p className="text-xs text-slate-500">
               14-Day Free Trial (Full Features) • {SITE_CONFIG.version} • Local SQLite + Auto Backup Mirroring
             </p>
-            <div className="inline-flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 max-w-xl">
-              <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-              <span>
-                <strong>Windows SmartScreen Tip:</strong> If Windows shows <em>&ldquo;Windows protected your PC&rdquo;</em> when opening the installer, click <strong>More info → Run anyway</strong> to install safely (100% offline local app).
-              </span>
+
+            {/* Visual Annotated Windows SmartScreen Guide */}
+            <div className="rounded-2xl bg-amber-50/80 border border-amber-200 p-4 space-y-3 max-w-xl">
+              <div className="flex items-start gap-2 text-xs text-amber-950">
+                <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                <span>
+                  <strong>Windows SmartScreen 2-Step Install Guide:</strong> Because this is a new local offline installer, Windows may show <em>&ldquo;Windows protected your PC&rdquo;</em> on first launch. Click <strong>More info</strong> then <strong>Run anyway</strong> — 100% offline SQLite, zero internet telemetry.
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="bg-white rounded-xl border border-amber-200 p-2">
+                  <div className="text-[11px] font-bold text-amber-900 mb-1.5 flex items-center justify-between">
+                    <span>Step 1: Click &ldquo;More info&rdquo;</span>
+                    <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px]">Safe Offline App</span>
+                  </div>
+                  <img
+                    src="/screenshots/smartscreen-more-info.png"
+                    alt="Windows SmartScreen screen showing More info link to click"
+                    className="w-full h-28 object-cover object-top rounded-lg border border-slate-200"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="bg-[#005A9E] text-white rounded-xl border border-blue-900 p-3 flex flex-col justify-between min-h-[138px]">
+                  <div>
+                    <p className="text-xs font-bold text-blue-100">Step 2: Click &ldquo;Run anyway&rdquo;</p>
+                    <p className="text-[11px] text-blue-100/90 mt-1 leading-snug">
+                      App: SmartGodown-1.0.0-x64.exe
+                      <br />
+                      Publisher: Thinkstacktechnologies
+                    </p>
+                  </div>
+                  <div className="flex justify-end gap-1.5 pt-2">
+                    <span className="px-2.5 py-1 bg-white text-slate-900 font-bold text-[11px] border-2 border-emerald-400 shadow-sm">
+                      Run anyway
+                    </span>
+                    <span className="px-2.5 py-1 bg-white/20 text-white text-[11px]">
+                      Don&apos;t run
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Interactive POS Counter Card Preview */}
-          <div className="lg:col-span-5">
+          {/* Above-the-Fold Real SmartGodown Desktop Previews */}
+          <div className="lg:col-span-6">
             <div className="bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
-              <div className="bg-slate-900 text-slate-100 px-4 py-3 text-xs font-semibold flex justify-between items-center">
-                <span>POS Counter (F2) • Contractor Tier Applied</span>
-                <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Offline Local DB</span>
+              <div className="bg-slate-900 text-slate-100 px-4 py-2.5 text-xs font-semibold flex flex-wrap justify-between items-center gap-2">
+                <span className="inline-flex items-center gap-1.5">
+                  <Monitor className="w-3.5 h-3.5 text-emerald-400" />
+                  Actual SmartGodown Windows App (v1.0.0)
+                </span>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[11px]">
+                  Zero Internet • Local SQLite
+                </span>
               </div>
-              <div className="p-4 space-y-3 text-sm">
-                <div className="flex justify-between items-start bg-slate-50 border border-slate-200 rounded-xl p-3">
-                  <div>
-                    <p className="font-bold text-slate-900">Polycab FR PVC Wire 1.5 sqmm (Red)</p>
-                    <p className="text-xs text-slate-500">HSN 8544 • 18% GST • Base Stock: 2,250 MTR</p>
-                  </div>
-                  <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold">
-                    Last Rate
-                  </span>
-                </div>
-                <div className="flex justify-between items-center bg-slate-50 border border-slate-200 rounded-xl p-3">
-                  <div>
-                    <p className="font-bold text-slate-900">
-                      Qty:{' '}
-                      <code className="bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded text-xs">
-                        2 COIL + 15 MTR
-                      </code>
-                    </p>
-                    <p className="text-xs text-slate-500">Auto-deducts 195 MTR (1 Coil = 90 Mtr)</p>
-                  </div>
-                  <span className="font-bold text-slate-900 tabular-nums">₹3,205.56</span>
-                </div>
-                <div className="flex justify-between items-center bg-slate-50 border border-slate-200 rounded-xl p-3">
-                  <div>
-                    <p className="font-bold text-slate-900">Tax Split (Intra-State)</p>
-                    <p className="text-xs text-slate-500">CGST 9% + SGST 9% + Sec 170 Rounding</p>
-                  </div>
-                  <span className="font-bold text-slate-900 tabular-nums">+₹577.44</span>
-                </div>
-                <div className="flex justify-between items-center pt-3 border-t border-dashed border-slate-300 text-base font-extrabold text-emerald-700">
-                  <span>Grand Total + Dynamic UPI QR</span>
-                  <span className="tabular-nums">₹3,783.00</span>
-                </div>
-                <div className="flex flex-wrap gap-2 pt-1">
-                  <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">
-                    58mm / 80mm Thermal
-                  </span>
-                  <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">
-                    Delivery Challan (DC)
-                  </span>
-                  <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">
-                    WhatsApp Share
-                  </span>
-                </div>
+
+              {/* Screenshot Selector Tabs */}
+              <div className="flex flex-wrap gap-1.5 px-3 py-2.5 bg-slate-50 border-b border-slate-200">
+                {APP_PREVIEWS.map((shot) => (
+                  <button
+                    key={shot.id}
+                    type="button"
+                    onClick={() => setActiveShot(shot.id)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                      activeShot === shot.id
+                        ? 'bg-blue-600 text-white shadow-xs'
+                        : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                    }`}
+                  >
+                    {shot.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Real Crisp Screenshot Frame */}
+              <div className="p-2.5 bg-slate-100">
+                <img
+                  src={currentPreview.src}
+                  alt={currentPreview.alt}
+                  className="w-full h-auto rounded-xl border border-slate-300 shadow-sm"
+                />
+              </div>
+
+              <div className="px-4 py-3 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs text-slate-600 leading-relaxed max-w-md">{currentPreview.caption}</p>
+                <a
+                  href={SITE_CONFIG.screenshotsPdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('pdf_tour_open', { location: 'hero_preview_footer' })}
+                  className="text-xs font-bold text-blue-600 hover:underline shrink-0"
+                >
+                  All 24 Screens →
+                </a>
               </div>
             </div>
           </div>
@@ -441,6 +540,7 @@ export function Home() {
               href={buildWhatsAppUrl(buildActivationMessage())}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { location: 'home_activation' })}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm"
             >
               <MessageCircle className="w-4 h-4" />

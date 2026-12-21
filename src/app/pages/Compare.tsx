@@ -1,6 +1,8 @@
 import { Link } from 'react-router';
 import { Download } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
+import { SeoHead } from '@/app/components/SeoHead';
+import { trackEvent } from '@/lib/analytics';
 
 const ROWS = [
   ['Works 100% Offline Inside Godowns', 'Yes (Local WAL SQLite)', 'Yes (Local)', 'Partial / Cloud Sync', 'Yes, prone to corruption'],
@@ -16,6 +18,11 @@ const ROWS = [
 export function Compare() {
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
+      <SeoHead
+        title="SmartGodown vs TallyPrime vs Cloud Billing vs Excel | Counter ERP Comparison"
+        description="Compare SmartGodown Offline vs TallyPrime, cloud apps & Excel for COIL + MTR counter billing, Delivery Challans, staff PIN protection, and 1-click CA Tally XML export."
+        canonicalPath="/compare"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">
           Honest Comparison for Indian Distributors
@@ -62,6 +69,7 @@ export function Compare() {
           <div className="flex flex-wrap gap-3">
             <a
               href={SITE_CONFIG.downloadUrl}
+              onClick={() => trackEvent('trial_download', { location: 'compare_bottom_cta' })}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 font-bold text-sm"
             >
               <Download className="w-4 h-4" /> Download 14-Day Trial
