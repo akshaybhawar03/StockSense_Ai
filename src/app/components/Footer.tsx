@@ -46,9 +46,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-bold text-white text-sm mb-3">Product</h3>
+            <h3 className="font-bold text-white text-sm mb-3">Product &amp; Trades</h3>
             <ul className="space-y-2 text-xs">
               <li><Link to="/features" className="hover:text-white">All 10 Modules</Link></li>
+              <li><Link to="/electrical-shop-billing-software" className="hover:text-white">Electrical Shop (COIL + MTR)</Link></li>
+              <li><Link to="/hardware-plumbing-billing-software" className="hover:text-white">Hardware &amp; Plumbing</Link></li>
+              <li><Link to="/delivery-challan-gst-invoice-software" className="hover:text-white">Delivery Challan to GST Bill</Link></li>
+              <li><Link to="/offline-billing-software-without-internet" className="hover:text-white">Offline Basement Godowns</Link></li>
               <li><Link to="/pricing" className="hover:text-white">Offline Pricing</Link></li>
               <li><Link to="/guide" className="hover:text-white">Setup &amp; User Guide</Link></li>
               <li><Link to="/calculator" className="hover:text-white">Free GST &amp; Wire Calculator</Link></li>

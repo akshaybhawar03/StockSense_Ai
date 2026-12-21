@@ -97,6 +97,14 @@ const FAQS = [
     q: 'Why does Windows sometimes show "Windows protected your PC" on installer launch?',
     a: 'New desktop installers without a paid EV hardware certificate may show Windows SmartScreen initially. Simply click "More info" → "Run anyway" to install safely.',
   },
+  {
+    q: 'Kya SmartGodown "bina internet GST billing" aur "electrical dukaan billing software" (COIL + MTR) dono support karta hai?',
+    a: 'Haan. SmartGodown 100% bina internet (offline SQLite) par chalta hai. Electrical shops mein 2 COIL + 15 MTR ek hi bill line mein deduct hota hai, aur plumbing/hardware shops mein Pipe Length + Ft aur Box + Pcs bhi manage hota hai.',
+  },
+  {
+    q: 'Dukan ke staff se purchase cost aur profit margin hide rakh sakte hain kya?',
+    a: 'Bilkul. Staff account se login karne par buying rate aur margin dikhta hi nahi hai, aur discount limit ya Udhaar credit limit cross karne par Owner PIN / Password approval lagta hai.',
+  },
 ];
 
 export function Home() {
@@ -365,6 +373,43 @@ export function Home() {
             <CalcIcon className="w-4 h-4" />
             Try Free GST &amp; Wire Calculator
           </Link>
+        </div>
+
+        {/* Dedicated Niche SEO Guides */}
+        <div className="mt-10 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+          <h3 className="text-base font-extrabold text-slate-900 mb-3">
+            Dedicated Guides by Shop Type &amp; Counter Workflow
+          </h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <Link
+              to="/electrical-shop-billing-software"
+              className="p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-200 transition-colors"
+            >
+              <p className="font-bold text-sm text-slate-900">Electrical Shop (COIL + MTR)</p>
+              <p className="text-xs text-slate-600 mt-1">Polycab/Finolex wire coils, switchgear &amp; loose meters →</p>
+            </Link>
+            <Link
+              to="/hardware-plumbing-billing-software"
+              className="p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-200 transition-colors"
+            >
+              <p className="font-bold text-sm text-slate-900">Hardware &amp; Plumbing</p>
+              <p className="text-xs text-slate-600 mt-1">CPVC pipes (Length/Ft), boxes &amp; plumber credit ledger →</p>
+            </Link>
+            <Link
+              to="/delivery-challan-gst-invoice-software"
+              className="p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-200 transition-colors"
+            >
+              <p className="font-bold text-sm text-slate-900">Delivery Challan to GST Bill</p>
+              <p className="text-xs text-slate-600 mt-1">Site dispatches, unused returns &amp; net GST invoice →</p>
+            </Link>
+            <Link
+              to="/offline-billing-software-without-internet"
+              className="p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-200 transition-colors"
+            >
+              <p className="font-bold text-sm text-slate-900">Zero-Internet Godowns</p>
+              <p className="text-xs text-slate-600 mt-1">Basement &amp; Tier-2/3 offline speed with WAL SQLite →</p>
+            </Link>
+          </div>
         </div>
       </section>
 

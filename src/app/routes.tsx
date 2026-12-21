@@ -8,6 +8,12 @@ import { Calculator } from './pages/Calculator';
 import { Compare } from './pages/Compare';
 import { Contact } from './pages/Contact';
 import { PrivacyPolicy, TermsOfService } from './pages/LegalPages';
+import {
+  ElectricalShopPage,
+  HardwarePlumbingPage,
+  DeliveryChallanPage,
+  OfflineBillingPage,
+} from './components/NicheLandingPage';
 
 export const router = createBrowserRouter([
   {
@@ -24,6 +30,10 @@ export const router = createBrowserRouter([
       { path: 'contact', Component: Contact },
       { path: 'privacy', Component: PrivacyPolicy },
       { path: 'terms', Component: TermsOfService },
+      { path: 'electrical-shop-billing-software', Component: ElectricalShopPage },
+      { path: 'hardware-plumbing-billing-software', Component: HardwarePlumbingPage },
+      { path: 'delivery-challan-gst-invoice-software', Component: DeliveryChallanPage },
+      { path: 'offline-billing-software-without-internet', Component: OfflineBillingPage },
       { path: '*', Component: Home },
     ],
   },

@@ -59,7 +59,57 @@ export function Compare() {
           </table>
         </div>
 
-        <div className="mt-10 bg-gradient-to-r from-slate-900 to-blue-900 text-white rounded-2xl p-6 sm:p-8 flex flex-wrap justify-between items-center gap-4">
+        <div className="mt-10 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+          <div>
+            <span className="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">
+              CA-Friendly Co-Existence • No Forced Switching
+            </span>
+            <h2 className="text-2xl font-extrabold text-slate-900">
+              Don&apos;t Replace Your CA&apos;s Tally — Run SmartGodown at the Counter &amp; Export Tally XML
+            </h2>
+            <p className="text-sm text-slate-600 mt-1 max-w-3xl">
+              Your Chartered Accountant probably relies on Tally for final audit, balance sheet, and ROC work. SmartGodown is built to sit cleanly alongside Tally: run high-speed counter billing offline and hand off clean vouchers to Tally in 1 click.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-4 text-sm">
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
+              <p className="font-bold text-slate-900 mb-1">1. Fast Shop Counter Billing</p>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Staff searches 10,000 SKUs by brand/gauge in 2ms, sells mixed <code>2 COIL + 15 MTR</code>, collects via Dynamic UPI QR, and tracks Delivery Challans without touching complex accounting screens.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
+              <p className="font-bold text-slate-900 mb-1">2. 1-Click Tally XML + GSTR JSON</p>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                At month-end, open <strong>Reports → Export Tally XML</strong> (alongside GSTR-1 JSON, GSTR-3B Rule 88A, and GSTR-2B Reconciliation) and send directly to your CA over WhatsApp.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
+              <p className="font-bold text-slate-900 mb-1">3. Keep Margins &amp; Costs Protected</p>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Unlike giving counter staff open accounting access, SmartGodown hides purchase prices from Staff logins and locks excessive discounts or credit overrides behind Owner PIN.
+              </p>
+            </div>
+          </div>
+
+          <div className="border-t border-slate-200 pt-5 grid md:grid-cols-2 gap-4 text-xs">
+            <div className="rounded-xl bg-blue-50/60 border border-blue-100 p-4">
+              <p className="font-bold text-slate-900 mb-1">Tally mein XML import hota hai kya?</p>
+              <p className="text-slate-600 leading-relaxed">
+                Haan. SmartGodown se aap Tally-compatible XML vouchers aur Tally Master Party import dono use kar sakte hain — CA ko alag se bill type karne ki zaroorat nahi padti.
+              </p>
+            </div>
+            <div className="rounded-xl bg-blue-50/60 border border-blue-100 p-4">
+              <p className="font-bold text-slate-900 mb-1">Electrical dukaan ke liye SmartGodown vs Tally better kyun hai?</p>
+              <p className="text-slate-600 leading-relaxed">
+                Counter par COIL + loose MTR billing, Dynamic UPI QR, 58/80mm thermal slip, Delivery Challan Site Returns aur Multi-Godown bina Tally training ke turant chalu ho jata hai.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 bg-gradient-to-r from-slate-900 to-blue-900 text-white rounded-2xl p-6 sm:p-8 flex flex-wrap justify-between items-center gap-4">
           <div>
             <h3 className="text-xl font-bold mb-1">Already Using Tally or Excel? Start Without Re-Typing!</h3>
             <p className="text-sm text-slate-300">
