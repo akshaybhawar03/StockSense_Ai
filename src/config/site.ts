@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   sampleCsvUrl: '/assets/sample-electrical-hardware.csv',
   whatsappNumber: '919921139448',
   phoneDisplay: '+91 99211 39448',
-  supportEmail: 'smartgodownindia@gmail.com',
+  supportEmail: 'support@smartgodown.in',
   city: 'Pune, Maharashtra, India',
   address: 'Flat No. 12, Shivraj Park, Trimurti Chowk, Katraj, Pune, Maharashtra - 411046, India',
   gstStatus: 'Unregistered',
