@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ENVELOPE>
+  <HEADER>
+    <TALLYREQUEST>Import Data</TALLYREQUEST>
+  </HEADER>
+  <BODY>
+    <IMPORTDATA>
+      <REQUESTDESC>
+        <REPORTNAME>All Masters &amp; Vouchers</REPORTNAME>
+        <STATICVARIABLES>
+          <SVCURRENTCOMPANY>Shree Ganesh Electricals and Hardware (Sample CA Pack)</SVCURRENTCOMPANY>
+        </STATICVARIABLES>
+      </REQUESTDESC>
+      <REQUESTDATA>
+        <!-- SmartGodown Sample Month TallyPrime Double-Entry GST Export -->
+        <!-- Auto-created Ledgers so import works cleanly on a blank or live TallyPrime Company -->
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="UPI / Bank Account" ACTION="Create">
+            <NAME>UPI / Bank Account</NAME>
+            <PARENT>Bank Accounts</PARENT>
+            <ISBILLWISEON>No</ISBILLWISEON>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Cash" ACTION="Create">
+            <NAME>Cash</NAME>
+            <PARENT>Cash-in-Hand</PARENT>
+            <ISBILLWISEON>No</ISBILLWISEON>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Shri Sai Builders &amp; Contractors" ACTION="Create">
+            <NAME>Shri Sai Builders &amp; Contractors</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <PARTYGSTIN>27AABCS1429B1Z1</PARTYGSTIN>
+            <ISBILLWISEON>Yes</ISBILLWISEON>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Apex Infra Projects Gujarat" ACTION="Create">
+            <NAME>Apex Infra Projects Gujarat</NAME>
+            <PARENT>Sundry Debtors</PARENT>
+            <PARTYGSTIN>24AABCA9988D1Z5</PARTYGSTIN>
+            <ISBILLWISEON>Yes</ISBILLWISEON>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Vardhman Cables Distributor" ACTION="Create">
+            <NAME>Vardhman Cables Distributor</NAME>
+            <PARENT>Sundry Creditors</PARENT>
+            <PARTYGSTIN>27AAACV5123F1Z8</PARTYGSTIN>
+            <ISBILLWISEON>Yes</ISBILLWISEON>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="GST Sales Account" ACTION="Create">
+            <NAME>GST Sales Account</NAME>
+            <PARENT>Sales Accounts</PARENT>
+            <GSTAPPLICABLE>Applicable</GSTAPPLICABLE>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="GST Purchase Account" ACTION="Create">
+            <NAME>GST Purchase Account</NAME>
+            <PARENT>Purchase Accounts</PARENT>
+            <GSTAPPLICABLE>Applicable</GSTAPPLICABLE>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="CGST" ACTION="Create">
+            <NAME>CGST</NAME>
+            <PARENT>Duties &amp; Taxes</PARENT>
+            <TAXTYPE>GST</TAXTYPE>
+            <GSTDUTYHEAD>CGST</GSTDUTYHEAD>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="SGST" ACTION="Create">
+            <NAME>SGST</NAME>
+            <PARENT>Duties &amp; Taxes</PARENT>
+            <TAXTYPE>GST</TAXTYPE>
+            <GSTDUTYHEAD>SGST/UTGST</GSTDUTYHEAD>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="IGST" ACTION="Create">
+            <NAME>IGST</NAME>
+            <PARENT>Duties &amp; Taxes</PARENT>
+            <TAXTYPE>GST</TAXTYPE>
+            <GSTDUTYHEAD>IGST</GSTDUTYHEAD>
+          </LEDGER>
+        </TALLYMESSAGE>
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <LEDGER NAME="Round Off" ACTION="Create">
+            <NAME>Round Off</NAME>
+            <PARENT>Indirect Expenses</PARENT>
+            <ISBILLWISEON>No</ISBILLWISEON>
+          </LEDGER>
+        </TALLYMESSAGE>
+
+        <!-- Voucher 1: Intra-State B2B COIL+MTR Sale with CGST + SGST + Sec 170 Round Off (Sum = 0.00) -->
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <VOUCHER VCHTYPE="Sales" ACTION="Create" OBJVIEW="Accounting Voucher View">
+            <DATE>20261201</DATE>
+            <EFFECTIVEDATE>20261201</EFFECTIVEDATE>
+            <VOUCHERTYPENAME>Sales</VOUCHERTYPENAME>
+            <VOUCHERNUMBER>SG-2627-0001</VOUCHERNUMBER>
+            <REFERENCE>SG-2627-0001</REFERENCE>
+            <PARTYLEDGERNAME>Shri Sai Builders &amp; Contractors</PARTYLEDGERNAME>
+            <PARTYGSTIN>27AABCS1429B1Z1</PARTYGSTIN>
+            <PLACEOFSUPPLY>Maharashtra</PLACEOFSUPPLY>
+            <PERSISTEDVIEW>Accounting Voucher View</PERSISTEDVIEW>
+            <NARRATION>Polycab FR 1.5 sqmm Wire: 2 COIL + 15 MTR (195 MTR total) | HSN 8544 | SmartGodown POS</NARRATION>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>Shri Sai Builders &amp; Contractors</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+              <ISPARTYLEDGER>Yes</ISPARTYLEDGER>
+              <AMOUNT>-4238.00</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>GST Sales Account</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+              <AMOUNT>3591.90</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>CGST</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+              <AMOUNT>323.27</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>SGST</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+              <AMOUNT>323.27</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>Round Off</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+              <AMOUNT>-0.44</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+          </VOUCHER>
+        </TALLYMESSAGE>
+
+        <!-- Voucher 2: Inter-State B2B Sale with IGST (Sum = 0.00) -->
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <VOUCHER VCHTYPE="Sales" ACTION="Create" OBJVIEW="Accounting Voucher View">
+            <DATE>20261205</DATE>
+            <EFFECTIVEDATE>20261205</EFFECTIVEDATE>
+            <VOUCHERTYPENAME>Sales</VOUCHERTYPENAME>
+            <VOUCHERNUMBER>SG-2627-0002</VOUCHERNUMBER>
+            <REFERENCE>SG-2627-0002</REFERENCE>
+            <PARTYLEDGERNAME>Apex Infra Projects Gujarat</PARTYLEDGERNAME>
+            <PARTYGSTIN>24AABCA9988D1Z5</PARTYGSTIN>
+            <PLACEOFSUPPLY>Gujarat</PLACEOFSUPPLY>
+            <PERSISTEDVIEW>Accounting Voucher View</PERSISTEDVIEW>
+            <NARRATION>Inter-State Switchgear &amp; MCB Supply | HSN 8536 | Paid via UPI | SmartGodown POS</NARRATION>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>UPI / Bank Account</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+              <ISPARTYLEDGER>No</ISPARTYLEDGER>
+              <AMOUNT>-11800.00</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>GST Sales Account</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+              <AMOUNT>10000.00</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>IGST</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+              <AMOUNT>1800.00</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+          </VOUCHER>
+        </TALLYMESSAGE>
+
+        <!-- Voucher 3: Sales Return / Site Challan Credit Note (Sum = 0.00) -->
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <VOUCHER VCHTYPE="Credit Note" ACTION="Create" OBJVIEW="Accounting Voucher View">
+            <DATE>20261210</DATE>
+            <EFFECTIVEDATE>20261210</EFFECTIVEDATE>
+            <VOUCHERTYPENAME>Credit Note</VOUCHERTYPENAME>
+            <VOUCHERNUMBER>CN-SG-2627-0003</VOUCHERNUMBER>
+            <REFERENCE>SG-2627-0001</REFERENCE>
+            <PARTYLEDGERNAME>Shri Sai Builders &amp; Contractors</PARTYLEDGERNAME>
+            <PARTYGSTIN>27AABCS1429B1Z1</PARTYGSTIN>
+            <PLACEOFSUPPLY>Maharashtra</PLACEOFSUPPLY>
+            <PERSISTEDVIEW>Accounting Voucher View</PERSISTEDVIEW>
+            <NARRATION>Credit Note for Returned Site Challan / Unused MCB Lots | SmartGodown POS</NARRATION>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>Shri Sai Builders &amp; Contractors</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+              <ISPARTYLEDGER>Yes</ISPARTYLEDGER>
+              <AMOUNT>1180.00</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>GST Sales Account</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+              <AMOUNT>-1000.00</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>CGST</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+              <AMOUNT>-90.00</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>SGST</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+              <AMOUNT>-90.00</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+          </VOUCHER>
+        </TALLYMESSAGE>
+
+        <!-- Voucher 4: Purchase ITC Invoice Entry (Sum = 0.00) -->
+        <TALLYMESSAGE xmlns:UDF="TallyUDF">
+          <VOUCHER VCHTYPE="Purchase" ACTION="Create" OBJVIEW="Accounting Voucher View">
+            <DATE>20261212</DATE>
+            <EFFECTIVEDATE>20261212</EFFECTIVEDATE>
+            <VOUCHERTYPENAME>Purchase</VOUCHERTYPENAME>
+            <VOUCHERNUMBER>PUR-2026-0041</VOUCHERNUMBER>
+            <REFERENCE>VCD/26-27/891</REFERENCE>
+            <PARTYLEDGERNAME>Vardhman Cables Distributor</PARTYLEDGERNAME>
+            <PARTYGSTIN>27AAACV5123F1Z8</PARTYGSTIN>
+            <PLACEOFSUPPLY>Maharashtra</PLACEOFSUPPLY>
+            <PERSISTEDVIEW>Accounting Voucher View</PERSISTEDVIEW>
+            <NARRATION>Supplier Purchase Bill + Eligible Input Tax Credit | SmartGodown Purchase Register</NARRATION>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>Vardhman Cables Distributor</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+              <ISPARTYLEDGER>Yes</ISPARTYLEDGER>
+              <AMOUNT>23600.00</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>GST Purchase Account</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+              <AMOUNT>-20000.00</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>CGST</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+              <AMOUNT>-1800.00</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+            <ALLLEDGERENTRIES.LIST>
+              <LEDGERNAME>SGST</LEDGERNAME>
+              <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+              <AMOUNT>-1800.00</AMOUNT>
+            </ALLLEDGERENTRIES.LIST>
+          </VOUCHER>
+        </TALLYMESSAGE>
+      </REQUESTDATA>
+    </IMPORTDATA>
+  </BODY>
+</ENVELOPE>

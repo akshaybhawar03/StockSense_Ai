@@ -8,8 +8,8 @@ export function Pricing() {
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
       <SeoHead
-        title="SmartGodown Offline Pricing — ₹2,999/yr to ₹11,999 Lifetime | Windows GST ERP"
-        description="Transparent offline Windows billing & inventory ERP plans: 14-day free trial ₹0, Standard Retail ₹2,999/yr, Distributor Pro ₹4,999/yr, Enterprise Lifetime ₹11,999."
+        title="SmartGodown Offline Pricing — ₹2,999/yr to ₹11,999 3-Year Pro Shield | Windows GST ERP"
+        description="Transparent offline Windows billing & inventory ERP plans: 14-day free trial ₹0, Standard Retail ₹2,999/yr, Distributor Pro ₹4,999/yr, 3-Year Pro Shield ₹11,999 (includes free Done-For-You setup)."
         canonicalPath="/pricing"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -20,7 +20,7 @@ export function Pricing() {
           Choose the Plan That Fits Your Counter
         </h1>
         <p className="text-slate-600 max-w-2xl mb-10">
-          Every paid plan activates via cryptographic Ed25519 key bound to your billing PC. Start with a 14-day full-feature trial first.
+          Every paid plan activates via offline Ed25519 key bound to your billing PC — with a <strong>Free Hardware-Replacement Transfer Guarantee</strong> if your PC crashes or is upgraded. Start with a 14-day full-feature trial first.
         </p>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -50,15 +50,18 @@ export function Pricing() {
 
           <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
             <div>
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-2">
+                1 Counter PC
+              </span>
               <h2 className="text-lg font-bold">Standard Retail</h2>
               <p className="text-3xl font-extrabold mt-2">
                 ₹2,999 <span className="text-xs font-medium text-slate-500">/ year</span>
               </p>
               <ul className="mt-5 space-y-2.5 text-sm text-slate-600">
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Up to 3 Staff users &amp; 25,000 SKUs</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />GST Billing + Dynamic UPI QR</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />58mm/80mm Thermal + A4/A5 PDFs</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Cashbook &amp; Galla Day-Close</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />1 Counter PC • up to 3 Staff Logins &amp; 25,000 SKUs</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />COIL+MTR Wire Conversion + Fast GST POS</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Dynamic UPI QR + 58/80mm Thermal PDF</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Cashbook Galla + 1-Click TallyPrime XML</li>
               </ul>
             </div>
             <Link
@@ -72,17 +75,17 @@ export function Pricing() {
           <div className="bg-white border-2 border-blue-600 rounded-2xl p-6 shadow-lg flex flex-col justify-between">
             <div>
               <span className="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 text-xs font-bold mb-2">
-                Best Value • ~₹14/day
+                Most Popular • ~₹14/day
               </span>
               <h2 className="text-lg font-bold">Distributor Pro</h2>
               <p className="text-3xl font-extrabold mt-1">
                 ₹4,999 <span className="text-xs font-medium text-slate-500">/ year</span>
               </p>
               <ul className="mt-5 space-y-2.5 text-sm text-slate-600">
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />Up to 10 users &amp; 25,000+ SKUs</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />COIL+MTR &amp; Multi-Godown Transfers</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />Delivery Challans + Site Returns</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />GSTR-1/2B/3B, e-Way &amp; Tally XML</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />1 Main PC + 2nd Counter LAN POS &amp; Owner Wi-Fi</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />Up to 10 Staff Logins, Multi-Godown &amp; Challans</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />Per-Godown Dead Stock &amp; Owner PIN Cost Lock</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />GSTR-1/2B/3B, e-Way &amp; Sales/Purchase Tally XML</li>
               </ul>
             </div>
             <Link
@@ -95,31 +98,34 @@ export function Pricing() {
 
           <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
             <div>
-              <h2 className="text-lg font-bold">Enterprise Lifetime</h2>
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">
+                Save ₹2,998 • Best Long-Term Value
+              </span>
+              <h2 className="text-lg font-bold">3-Year Pro Shield</h2>
               <p className="text-3xl font-extrabold mt-2">
-                ₹11,999 <span className="text-xs font-medium text-slate-500">one-time</span>
+                ₹11,999 <span className="text-xs font-medium text-slate-500">/ 3 years</span>
               </p>
               <ul className="mt-5 space-y-2.5 text-sm text-slate-600">
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Perpetual Ed25519 key (no renewal)</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Up to 25 users &amp; 100,000 SKUs</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Remote CSV / Tally XML migration</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Priority WhatsApp support</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />3 Full GST Years + all v1.x GST &amp; schema updates</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Up to 25 Staff Logins, 100k SKUs &amp; 2-PC LAN Hub</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />₹1,500 Done-For-You Catalog &amp; Printer Setup FREE</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Free Hardware-Replacement License Transfer Guarantee</li>
               </ul>
             </div>
             <Link
               to="/#activate"
               className="mt-6 text-center py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm"
             >
-              Get Lifetime Key
+              Get 3-Year Pro Shield
             </Link>
           </div>
         </div>
 
         <div className="mt-10 bg-white border border-slate-200 rounded-2xl p-6 flex flex-wrap justify-between items-center gap-4">
-          <div>
-            <h3 className="font-bold text-lg text-slate-900">Need Done-For-You Excel / Tally Setup at Your Shop?</h3>
-            <p className="text-sm text-slate-600">
-              Available as an optional onboarding package (₹1,500 one-time) — we import your existing catalog, configure GSTIN, thermal printer &amp; UPI QR.
+          <div className="max-w-2xl">
+            <h3 className="font-bold text-lg text-slate-900">Done-For-You Excel / Tally Setup + Free PC Replacement Guarantee</h3>
+            <p className="text-sm text-slate-600 mt-1">
+              We import your existing Excel/Tally catalog, configure GSTIN, thermal printer &amp; UPI QR (<strong>₹1,500 one-time — FREE on 3-Year Pro Shield</strong>). Plus, if your billing PC ever fails or is upgraded, we transfer your valid key to your new Windows PC <strong>100% free within 24 hours</strong>.
             </p>
           </div>
           <a

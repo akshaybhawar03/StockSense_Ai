@@ -330,7 +330,7 @@ export const NICHE_PAGES: Record<string, NichePageConfig> = {
       'Offline Ed25519 cryptographic license key verification — no monthly cloud check-in required',
       'Built-in Offline Rule-Based AI Inventory Assistant (+ optional local Ollama 127.0.0.1 LLM)',
       'Supports 6 Indian UI languages natively offline: English, Hindi, Gujarati, Marathi, Tamil, Telugu',
-      'Includes free 14-day full trial before you purchase an annual (₹2,999+) or lifetime (₹11,999) key',
+      'Includes free 14-day full trial before choosing Standard Retail (₹2,999/yr), Distributor Pro (₹4,999/yr), or 3-Year Pro Shield (₹11,999)',
     ],
     faqs: [
       {
@@ -343,7 +343,7 @@ export const NICHE_PAGES: Record<string, NichePageConfig> = {
       },
       {
         q: 'Kya isme koi monthly cloud server fee ya per-invoice charge hai?',
-        a: 'Nahi. Koi per-invoice ya cloud storage charge nahi hai. Standard Retail ₹2,999/year, Distributor Pro ₹4,999/year, aur Enterprise Lifetime ₹11,999 one-time hai.',
+        a: 'Nahi. Koi per-invoice ya cloud storage charge nahi hai. Standard Retail ₹2,999/year, Distributor Pro ₹4,999/year, aur 3-Year Pro Shield ₹11,999 (3 saal ke saare GST updates + free Done-For-You setup ke saath) hai. PC kharab hone par hardware transfer free hai.',
       },
       {
         q: 'What if I open the Windows installer and see "Windows protected your PC"?',

@@ -60,8 +60,8 @@ const PAIN_POINTS = [
   },
   {
     icon: FileText,
-    title: '3. Dead Stock & Blocked Cash Alerts',
-    desc: 'Immediately flags items sitting unsold for 60–180+ days across Main Counter and Back Godowns so trapped working capital comes back as cash.',
+    title: '3. Per-Godown Dead Stock & Owner Wi-Fi View',
+    desc: 'Filter 60–180+ day unsold Dead Stock godown-by-godown to free locked cash, plus check daily sales, cashbook & overdue alerts on your phone over shop Wi-Fi.',
   },
   {
     icon: ReceiptIndianRupee,
@@ -75,8 +75,8 @@ const PAIN_POINTS = [
   },
   {
     icon: ShieldCheck,
-    title: '6. One-Click CA & GST Compliance',
-    desc: 'Full CGST/SGST/UTGST/IGST, Composition, RCM, LUT Exports, e-Way Bill (> ₹50k) JSON, e-Invoice 1.1 JSON, GSTR-2B reconciliation, and Tally XML.',
+    title: '6. CA-Verified TallyPrime XML & GST Reports',
+    desc: 'Balanced double-entry Sales, Credit Note & Purchase TallyPrime XML (CGST/SGST/IGST/Cess + Round Off), e-Way JSON, e-Invoice 1.1 & GSTR-1/2B/3B.',
   },
 ];
 
@@ -456,10 +456,10 @@ export function Home() {
                 ₹2,999 <span className="text-xs font-medium text-slate-500">/ year</span>
               </p>
               <ul className="mt-4 space-y-2 text-sm text-slate-600">
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Up to 3 Staff users &amp; 25,000 SKUs</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Fast GST POS, UPI QR &amp; 58/80mm PDF</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Cashbook, Expenses &amp; Galla Tally</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Auto backups + WhatsApp support</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />1 Counter PC • up to 3 Staff Logins &amp; 25,000 SKUs</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />COIL+MTR Conversion, Fast GST POS &amp; UPI QR</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />58/80mm Thermal PDF &amp; 1-Click TallyPrime XML</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Cashbook Galla, Auto backups &amp; WhatsApp support</li>
               </ul>
             </div>
             <a
@@ -480,10 +480,10 @@ export function Home() {
                 ₹4,999 <span className="text-xs font-medium text-slate-500">/ year</span>
               </p>
               <ul className="mt-4 space-y-2 text-sm text-slate-600">
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />Up to 10 users &amp; 25,000+ SKUs</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />COIL+MTR, Godowns &amp; Challans</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />Contractor tiers &amp; Owner PIN lock</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />GSTR-1/2B/3B, e-Way &amp; Tally XML</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />1 Main PC + 2nd Counter LAN POS &amp; Owner Wi-Fi</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />Up to 10 Staff Logins, Godowns &amp; Site Challans</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />Per-Godown Dead Stock, Tiers &amp; Owner PIN</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />GSTR-1/2B/3B, e-Way &amp; Sales/Purchase Tally XML</li>
               </ul>
             </div>
             <a
@@ -497,26 +497,38 @@ export function Home() {
           <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-                No Renewal
+                Save ₹2,998 • Best Value
               </span>
-              <h3 className="text-lg font-bold mt-3">Enterprise Lifetime</h3>
+              <h3 className="text-lg font-bold mt-3">3-Year Pro Shield</h3>
               <p className="text-3xl font-extrabold mt-2">
-                ₹11,999 <span className="text-xs font-medium text-slate-500">one-time</span>
+                ₹11,999 <span className="text-xs font-medium text-slate-500">/ 3 years</span>
               </p>
               <ul className="mt-4 space-y-2 text-sm text-slate-600">
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Perpetual offline Ed25519 key</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Up to 25 users &amp; 100,000 SKUs</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Remote CSV / Tally XML migration</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />All future v1.x compliance updates</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />3 Full GST Years + all v1.x GST schema updates</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Up to 25 Staff Logins, 100k SKUs &amp; 2-PC LAN Hub</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />₹1,500 Done-For-You Catalog &amp; Printer Setup FREE</li>
+                <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />Free Hardware-Replacement Transfer Guarantee</li>
               </ul>
             </div>
             <a
               href="#activate"
               className="mt-6 w-full text-center py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 font-bold text-sm text-white"
             >
-              Get Lifetime Key
+              Get 3-Year Pro Shield
             </a>
           </div>
+        </div>
+
+        <div className="mt-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs sm:text-sm text-emerald-950">
+            <strong>Free Hardware-Replacement License Transfer Guarantee:</strong> If your billing PC fails, is formatted, or upgraded, we transfer your valid key to your new Windows PC <strong>100% free within 24 hours</strong>. Need help migrating from Excel/Tally? Optional <strong>₹1,500 Done-For-You Setup</strong> (included FREE on 3-Year Pro Shield).
+          </div>
+          <Link
+            to="/pricing"
+            className="text-xs font-bold text-emerald-800 hover:text-emerald-950 underline whitespace-nowrap"
+          >
+            Compare Full Plans →
+          </Link>
         </div>
       </section>
 
@@ -532,7 +544,7 @@ export function Home() {
           <p className="text-sm text-slate-600 mb-6 leading-relaxed">
             1. Download &amp; install <strong>SmartGodown</strong> on your Windows PC. <br />
             2. Open <strong>Settings → License</strong> and click <strong>Copy ID</strong> to copy your 32-character Machine ID. <br />
-            3. Submit your details below to receive your signed offline Base64 License Key on WhatsApp or Email.
+            3. Submit your details below to receive your signed offline Base64 License Key on WhatsApp or Email (includes Free Hardware-Replacement Transfer Guarantee).
           </p>
 
           <div className="grid sm:grid-cols-2 gap-4 mb-4">
@@ -565,7 +577,7 @@ export function Home() {
               >
                 <option value="Standard Retail (Rs 2,999/yr)">Standard Retail — ₹2,999 / year</option>
                 <option value="Distributor Pro (Rs 4,999/yr)">Distributor Pro — ₹4,999 / year</option>
-                <option value="Enterprise Lifetime (Rs 11,999 one-time)">Enterprise Lifetime — ₹11,999 one-time</option>
+                <option value="3-Year Pro Shield (Rs 11,999 / 3 yrs)">3-Year Pro Shield — ₹11,999 / 3 years</option>
               </select>
             </div>
             <div>

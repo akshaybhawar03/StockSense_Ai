@@ -61,9 +61,9 @@ const MODULES = [
     title: '7. 14 GST & Business Reports + Tally XML',
     points: [
       'Stock Register, Sales & Purchase Registers, Profit & Loss, Party Ledger',
-      'Stock Valuation, Low Stock, Dead Stock (blocked cash), Stock Ageing & FEFO Expiry',
+      'Stock Valuation, Low Stock, Per-Godown Dead Stock, Stock Ageing & FEFO Expiry',
       'GSTR-1 (B2B/B2C/HSN + JSON), GSTR-3B Net Tax (Rule 88A), GSTR-2B Reconciliation',
-      'e-Way Bill JSON (> ₹50k), e-Invoice 1.1 JSON, & 1-click Tally XML export',
+      'e-Way Bill JSON (> ₹50k), e-Invoice 1.1 JSON, & Balanced Sales/Purchase TallyPrime XML',
     ],
   },
   {
@@ -84,6 +84,7 @@ const MODULES = [
     title: '10. RBAC Security, Backups & 6 Languages',
     points: [
       'Staff vs Owner role permissions + Security Audit Log for overrides & deletions',
+      'Opt-in 2-PC Shop Wi-Fi LAN Hub (/pos & Owner /mobile) + Daily Offline Snapshot HTML',
       'Hot SQLite backups to secondary drive & OneDrive/Google Drive local sync folder',
       'Switch instantly between English, Hindi, Gujarati, Marathi, Tamil & Telugu',
     ],

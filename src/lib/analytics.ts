@@ -11,7 +11,8 @@ export type BuyerEventName =
   | 'trial_download'
   | 'pdf_tour_open'
   | 'whatsapp_click'
-  | 'calculator_use';
+  | 'calculator_use'
+  | 'sample_tally_xml_download';
 
 export function trackEvent(
   eventName: BuyerEventName,

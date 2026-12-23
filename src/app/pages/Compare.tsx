@@ -11,8 +11,9 @@ const ROWS = [
   ['Contractor / Sub-Dealer Tiers + Last Rate', 'Automatic Per-Party Memory', 'Price levels (complex UI)', 'Basic wholesale/retail', 'Staff guesses or forgets'],
   ['Hide Margins & Lock Discounts w/ Owner PIN', 'Built-In RBAC + Audit Log', 'Security control rules', 'Higher-tier add-on', 'No protection'],
   ['Dynamic UPI QR + 58/80mm Thermal PDF', 'Built-In', 'Requires TDL add-ons', 'Included', 'Not possible'],
-  ['CA Handoff (GSTR-1/2B/3B + Tally XML)', '1-Click Export Included', 'Native', 'Extra-tier reports', 'Days of manual CA typing'],
-  ['Annual / Lifetime Cost', '₹2,999–₹4,999/yr (or ₹11,999 Lifetime)', 'High upfront + annual TSS', 'Recurring annual fees', 'Free, high shrinkage loss'],
+  ['CA Handoff (GSTR-1/2B/3B + Tally XML)', 'Balanced Sales/Purchase Tally XML + JSON', 'Native', 'Extra-tier reports', 'Days of manual CA typing'],
+  ['Counter + Godown Wi-Fi LAN & Owner Phone', 'Built-In Shop Wi-Fi LAN + Daily HTML', 'Multi-user costs extra', 'Always needs internet', 'Single file only'],
+  ['Annual / 3-Year Cost', '₹2,999–₹4,999/yr (or ₹11,999 / 3-Yr Shield)', 'High upfront + annual TSS', 'Recurring annual fees', 'Free, high shrinkage loss'],
 ];
 
 export function Compare() {
@@ -80,10 +81,18 @@ export function Compare() {
               </p>
             </div>
             <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-              <p className="font-bold text-slate-900 mb-1">2. 1-Click Tally XML + GSTR JSON</p>
+              <p className="font-bold text-slate-900 mb-1">2. Zero-Commission CA TallyPrime XML Pack</p>
               <p className="text-xs text-slate-600 leading-relaxed">
-                At month-end, open <strong>Reports → Export Tally XML</strong> (alongside GSTR-1 JSON, GSTR-3B Rule 88A, and GSTR-2B Reconciliation) and send directly to your CA over WhatsApp.
+                At month-end, open <strong>Reports → Export Tally XML</strong> (paired Sales, Returned Credit Notes, Purchase ITC, CGST/SGST/IGST/Cess &amp; Sec 170 Round Off) plus GSTR-1/2B/3B JSON. No CA kickbacks or referrals needed — just test our real sample file directly in TallyPrime.
               </p>
+              <a
+                href={SITE_CONFIG.sampleTallyXmlUrl}
+                download
+                onClick={() => trackEvent('sample_tally_xml_download', { location: 'compare_ca_card' })}
+                className="inline-flex items-center gap-1.5 mt-2.5 text-xs font-bold text-blue-700 hover:text-blue-900 underline"
+              >
+                <Download className="w-3.5 h-3.5" /> Download Sample Month TallyPrime XML Pack
+              </a>
             </div>
             <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
               <p className="font-bold text-slate-900 mb-1">3. Keep Margins &amp; Costs Protected</p>

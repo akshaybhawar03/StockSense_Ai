@@ -49,7 +49,7 @@ export function TermsOfService() {
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
       <SeoHead
         title="Software License & Commercial Terms | SmartGodown"
-        description="Commercial license terms for SmartGodown 14-day free trial, Standard Retail, Distributor Pro, and Enterprise Lifetime plans by Thinkstacktechnologies."
+        description="Commercial license terms for SmartGodown 14-day free trial, Standard Retail, Distributor Pro, and 3-Year Pro Shield plans by Thinkstacktechnologies."
         canonicalPath="/terms"
       />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
@@ -66,12 +66,13 @@ export function TermsOfService() {
         </div>
 
         <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-2">
-          <h2 className="font-bold text-lg">2. License Entitlement &amp; Machine Binding</h2>
+          <h2 className="font-bold text-lg">2. License Entitlement, 3-Year Shield &amp; Free PC Replacement Guarantee</h2>
           <p className="text-sm text-slate-600 leading-relaxed">
-            Standard (1 year), Distributor Pro (1 year), and Enterprise Lifetime (perpetual) licenses use offline Ed25519 verification bound to your billing PC&apos;s Machine ID. Hardware replacement transfers are supported via{' '}
+            Standard Retail (1 year), Distributor Pro (1 year), and 3-Year Pro Shield (3 full GST years with schema updates) use offline Ed25519 verification bound to your primary billing PC&apos;s Machine ID (with optional local Shop Wi-Fi LAN extension for 2nd counter PC &amp; owner phone). <strong>Free Hardware-Replacement Guarantee:</strong> if your shop PC fails, is formatted, or upgraded, Thinkstacktechnologies transfers your remaining license validity to your replacement Windows PC free of charge within 24 hours via{' '}
             <a href={`mailto:${SITE_CONFIG.supportEmail}`} className="text-blue-600 underline">
               {SITE_CONFIG.supportEmail}
-            </a>.
+            </a>{' '}
+            or WhatsApp ({SITE_CONFIG.phoneDisplay}).
           </p>
         </div>
 
