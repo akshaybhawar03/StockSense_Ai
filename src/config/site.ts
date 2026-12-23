@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   brandName: 'SmartGodown',
   legalEntity: 'Thinkstacktechnologies',
   domain: 'https://smartgodown.in',
-  downloadUrl: '/downloads/SmartGodown-1.0.0-x64.exe?v=5',
+  downloadUrl: '/downloads/SmartGodown-1.0.0-x64.exe?v=6',
   screenshotsPdfUrl: '/assets/SmartGodown_All_Screenshots.pdf',
   sampleCsvUrl: '/assets/sample-electrical-hardware.csv',
   sampleTallyXmlUrl: '/assets/SmartGodown_Sample_TallyPrime_GST.xml',
