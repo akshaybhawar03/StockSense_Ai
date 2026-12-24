@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { Mail, Phone, MessageCircle, MapPin, Building2 } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '@/config/site';
-import { trackEvent } from '@/lib/analytics';
+import { trackEvent, triggerTrialDownload } from '@/lib/analytics';
 
 export function Footer() {
   return (
@@ -68,7 +68,8 @@ export function Footer() {
               <li>
                 <a
                   href={SITE_CONFIG.downloadUrl}
-                  onClick={() => trackEvent('trial_download', { location: 'footer' })}
+                  download
+                  onClick={() => triggerTrialDownload('footer')}
                   className="hover:text-white"
                 >
                   Download Windows Trial (.exe)
@@ -79,14 +80,19 @@ export function Footer() {
                   href={SITE_CONFIG.screenshotsPdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackEvent('pdf_tour_open', { location: 'footer' })}
+                  onClick={() => trackEvent('pdf_tour_download', { button_location: 'footer' })}
                   className="hover:text-white"
                 >
                   24-Screen Feature Tour (PDF)
                 </a>
               </li>
               <li>
-                <a href={SITE_CONFIG.sampleCsvUrl} download className="hover:text-white">
+                <a
+                  href={SITE_CONFIG.sampleCsvUrl}
+                  download
+                  onClick={() => trackEvent('sample_csv_download', { button_location: 'footer' })}
+                  className="hover:text-white"
+                >
                   Sample Electrical/Hardware CSV
                 </a>
               </li>
@@ -103,7 +109,7 @@ export function Footer() {
                   href={buildWhatsAppUrl('Namaste! I need help with SmartGodown Offline ERP.')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackEvent('whatsapp_click', { location: 'footer' })}
+                  onClick={() => trackEvent('whatsapp_click', { button_location: 'footer' })}
                   className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold"
                 >
                   <MessageCircle className="w-3.5 h-3.5" /> WhatsApp Support

@@ -43,7 +43,10 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-ZL364GW4PW', { send_page_view: false });
+      gtag('config', 'G-ZL364GW4PW', {
+        send_page_view: false,
+        debug_mode: window.location.hostname === 'localhost'
+      });
     </script>
 
     <!-- Structured Data (JSON-LD) -->

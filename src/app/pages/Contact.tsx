@@ -42,6 +42,7 @@ export function Contact() {
       };
 
       await emailjs.send(serviceId, templateId, templateParams, publicKey);
+      trackEvent('contact_form_submit', { button_location: 'contact_form' });
       toast.success("Message sent successfully! We'll get back to you soon.");
       setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
     } catch (error) {
@@ -105,7 +106,7 @@ export function Contact() {
                     href={buildWhatsAppUrl('Namaste! I want to schedule a SmartGodown demo.')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackEvent('whatsapp_click', { location: 'contact_card' })}
+                    onClick={() => trackEvent('whatsapp_click', { button_location: 'contact_card' })}
                     className="inline-flex items-center gap-1.5 mt-2 text-xs font-bold text-emerald-700 hover:underline"
                   >
                     <MessageCircle className="w-3.5 h-3.5" /> Chat directly on WhatsApp →

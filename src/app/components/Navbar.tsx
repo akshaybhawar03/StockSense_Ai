@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Menu, X, Download } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
-import { trackEvent, buildSendToPcWhatsAppUrl } from '@/lib/analytics';
+import { trackEvent, triggerTrialDownload, buildSendToPcWhatsAppUrl } from '@/lib/analytics';
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -67,7 +67,8 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <a
               href={SITE_CONFIG.downloadUrl}
-              onClick={() => trackEvent('trial_download', { location: 'navbar_desktop' })}
+              download
+              onClick={() => triggerTrialDownload('navbar_desktop')}
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
@@ -77,7 +78,7 @@ export function Navbar() {
               href={buildSendToPcWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent('whatsapp_click', { location: 'navbar_mobile_send_to_pc' })}
+              onClick={() => trackEvent('send_to_pc_click', { button_location: 'navbar_mobile_send_to_pc' })}
               className="sm:hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors"
             >
               Send to PC
@@ -111,9 +112,10 @@ export function Navbar() {
             ))}
             <a
               href={SITE_CONFIG.downloadUrl}
+              download
               onClick={() => {
                 setIsMobileMenuOpen(false);
-                trackEvent('trial_download', { location: 'navbar_mobile_menu' });
+                triggerTrialDownload('navbar_mobile_menu');
               }}
               className="block mx-3 mt-2 text-center px-4 py-2.5 rounded-lg bg-emerald-600 text-white font-bold text-sm"
             >
@@ -125,7 +127,7 @@ export function Navbar() {
               rel="noopener noreferrer"
               onClick={() => {
                 setIsMobileMenuOpen(false);
-                trackEvent('whatsapp_click', { location: 'navbar_mobile_menu_send_to_pc' });
+                trackEvent('send_to_pc_click', { button_location: 'navbar_mobile_menu_send_to_pc' });
               }}
               className="block mx-3 mt-1 text-center px-4 py-2 rounded-lg bg-blue-600 text-white font-bold text-xs"
             >

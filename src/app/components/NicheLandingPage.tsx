@@ -14,7 +14,7 @@ import { SeoHead } from '@/app/components/SeoHead';
 import { InstallerTrustLine } from '@/app/components/InstallerTrustLine';
 import { FaqAccordionSection } from '@/app/components/FaqAccordionSection';
 import { getRouteSeo } from '@/data/seoMeta';
-import { trackEvent, buildSendToPcWhatsAppUrl } from '@/lib/analytics';
+import { trackEvent, triggerTrialDownload, buildSendToPcWhatsAppUrl } from '@/lib/analytics';
 import { NICHE_PAGES, type NichePageConfig } from '@/data/nichePages';
 
 const OTHER_LINKS = [
@@ -50,7 +50,8 @@ export function NicheLandingPage({ config }: { config: NichePageConfig }) {
             <div className="flex flex-wrap gap-3 pt-1">
               <a
                 href={SITE_CONFIG.downloadUrl}
-                onClick={() => trackEvent('trial_download', { location: `niche_${config.slug}` })}
+                download
+                onClick={() => triggerTrialDownload(`niche_${config.slug}`)}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition-colors"
               >
                 <Download className="w-4 h-4" />
@@ -60,7 +61,7 @@ export function NicheLandingPage({ config }: { config: NichePageConfig }) {
                 href={SITE_CONFIG.screenshotsPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent('pdf_tour_open', { location: `niche_${config.slug}` })}
+                onClick={() => trackEvent('pdf_tour_download', { button_location: `niche_${config.slug}` })}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-colors"
               >
                 <FileText className="w-4 h-4" />
@@ -70,7 +71,7 @@ export function NicheLandingPage({ config }: { config: NichePageConfig }) {
                 href={buildWhatsAppUrl(`Namaste! I checked ${config.slug} on smartgodown.in and want a 14-day trial / shop demo.`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent('whatsapp_click', { location: `niche_${config.slug}` })}
+                onClick={() => trackEvent('whatsapp_click', { button_location: `niche_${config.slug}` })}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-semibold text-sm transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-emerald-600" />
@@ -88,7 +89,7 @@ export function NicheLandingPage({ config }: { config: NichePageConfig }) {
                 href={buildSendToPcWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent('whatsapp_click', { location: `niche_mobile_${config.slug}` })}
+                onClick={() => trackEvent('send_to_pc_click', { button_location: `niche_mobile_${config.slug}` })}
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -185,6 +186,7 @@ export function NicheLandingPage({ config }: { config: NichePageConfig }) {
               <a
                 href={SITE_CONFIG.sampleCsvUrl}
                 download
+                onClick={() => trackEvent('sample_csv_download', { button_location: `niche_${config.slug}` })}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white text-slate-900 font-bold text-xs hover:bg-slate-100"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600" />

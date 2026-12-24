@@ -1,11 +1,11 @@
-import { useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router';
 import { Download, ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { SeoHead } from '@/app/components/SeoHead';
 import { FaqAccordionSection } from '@/app/components/FaqAccordionSection';
 import { CALCULATOR_FAQS, getRouteSeo } from '@/data/seoMeta';
-import { trackEvent } from '@/lib/analytics';
+import { trackEvent, triggerTrialDownload } from '@/lib/analytics';
 
 function formatINR(value: number): string {
   return '₹' + value.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -28,12 +28,24 @@ export function Calculator() {
   const [unitGst, setUnitGst] = useState(18);
   const [unitDisc, setUnitDisc] = useState(0);
 
-  const usedToolsRef = useRef<{ gst: boolean; coil_meter: boolean }>({ gst: false, coil_meter: false });
-  const markCalculatorUse = (tool: 'gst' | 'coil_meter') => {
-    if (!usedToolsRef.current[tool]) {
-      usedToolsRef.current[tool] = true;
-      trackEvent('calculator_use', { tool });
+  const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+    };
+  }, []);
+
+  const scheduleCalculatorEvent = (tool: 'gst' | 'coil_meter') => {
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
     }
+    debounceTimerRef.current = setTimeout(() => {
+      trackEvent('calculator_calculate', {
+        button_location: tool === 'gst' ? 'gst_calculator' : 'coil_meter_calculator',
+        calculator_type: tool,
+      });
+    }, 1500);
   };
 
   // GST math
@@ -57,13 +69,13 @@ export function Calculator() {
   const seo = getRouteSeo('/calculator')!;
 
   return (
-    <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
+    <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-28 sm:pb-32">
       <SeoHead
         title={seo.title}
         description={seo.description}
         canonicalPath={seo.path}
       />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:pr-24">
         <span className="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
           Free Distributor Utility — No Login Needed
         </span>
@@ -88,7 +100,8 @@ export function Calculator() {
           </div>
           <a
             href={SITE_CONFIG.downloadUrl}
-            onClick={() => trackEvent('trial_download', { location: 'calculator_top_banner' })}
+            download
+            onClick={() => triggerTrialDownload('calculator_top_banner')}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs shrink-0"
           >
             <Download className="w-3.5 h-3.5" /> Start 14-Day Free Trial <ArrowRight className="w-3.5 h-3.5" />
@@ -97,7 +110,7 @@ export function Calculator() {
 
         <div className="grid md:grid-cols-2 gap-6">
           {/* Card 1 */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs" onChange={() => markCalculatorUse('gst')}>
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs" onChange={() => scheduleCalculatorEvent('gst')}>
             <h2 className="text-lg font-bold mb-4">1. Indian GST Tax &amp; Split Calculator</h2>
             <div className="grid grid-cols-2 gap-3 mb-3">
               <div>
@@ -192,7 +205,7 @@ export function Calculator() {
               </div>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5 text-sm">
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 pr-12 sm:pr-4 space-y-1.5 text-sm">
               <div className="flex justify-between">
                 <span>Taxable Value</span>
                 <strong className="tabular-nums">{formatINR(taxable)}</strong>
@@ -234,7 +247,7 @@ export function Calculator() {
           </div>
 
           {/* Card 2 */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs" onChange={() => markCalculatorUse('coil_meter')}>
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs" onChange={() => scheduleCalculatorEvent('coil_meter')}>
             <h2 className="text-lg font-bold mb-4">2. Coil + Loose Meter / Box + Piece Calculator</h2>
             <div className="grid grid-cols-2 gap-3 mb-3">
               <div>
@@ -324,7 +337,7 @@ export function Calculator() {
               </div>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5 text-sm">
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 pr-12 sm:pr-4 space-y-1.5 text-sm">
               <div className="flex justify-between">
                 <span>Total Base Qty</span>
                 <strong className="tabular-nums">
@@ -361,7 +374,8 @@ export function Calculator() {
           <div className="flex flex-wrap gap-3">
             <a
               href={SITE_CONFIG.downloadUrl}
-              onClick={() => trackEvent('trial_download', { location: 'calculator_bottom_cta' })}
+              download
+              onClick={() => triggerTrialDownload('calculator_bottom_cta')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 font-bold text-sm"
             >
               <Download className="w-4 h-4" /> Download 14-Day Trial

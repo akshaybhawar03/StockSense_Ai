@@ -3,7 +3,7 @@ import { CheckCircle2, Download, MessageCircle } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '@/config/site';
 import { SeoHead } from '@/app/components/SeoHead';
 import { InstallerTrustLine } from '@/app/components/InstallerTrustLine';
-import { trackEvent } from '@/lib/analytics';
+import { trackEvent, triggerTrialDownload } from '@/lib/analytics';
 import { getRouteSeo } from '@/data/seoMeta';
 
 export function Pricing() {
@@ -42,7 +42,8 @@ export function Pricing() {
             </div>
             <a
               href={SITE_CONFIG.downloadUrl}
-              onClick={() => trackEvent('trial_download', { location: 'pricing_free_card' })}
+              download
+              onClick={() => triggerTrialDownload('pricing_free_card')}
               className="mt-6 inline-flex justify-center items-center gap-2 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm"
             >
               <Download className="w-4 h-4" /> Download .exe
@@ -139,7 +140,7 @@ export function Pricing() {
             href={buildWhatsAppUrl('Hi SmartGodown team, I want details on Paid License / Done-For-You Setup.')}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('whatsapp_click', { location: 'pricing_setup_banner' })}
+            onClick={() => trackEvent('whatsapp_click', { button_location: 'pricing_setup_banner' })}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm"
           >
             <MessageCircle className="w-4 h-4" /> Talk on WhatsApp

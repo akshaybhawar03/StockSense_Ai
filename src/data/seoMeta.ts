@@ -120,7 +120,7 @@ export const ROUTE_SEO_LIST: RouteSeoConfig[] = [
   },
   {
     path: '/pricing',
-    title: 'SmartGodown Pricing: ₹2,999/yr to ₹11,999 3-Year Pro Shield',
+    title: 'SmartGodown Pricing — Standard ₹2,999/yr, Distributor Pro ₹4,999/yr, 3-Year Pro Shield ₹11,999',
     description:
       'Transparent offline Windows ERP plans: 14-day free trial ₹0, Standard Retail ₹2,999/yr, Distributor Pro ₹4,999/yr, and 3-Year Pro Shield ₹11,999.',
     breadcrumbLabel: 'Pricing',
@@ -128,7 +128,7 @@ export const ROUTE_SEO_LIST: RouteSeoConfig[] = [
   },
   {
     path: '/calculator',
-    title: 'Free GST & Wire Coil-to-Meter Calculator | SmartGodown',
+    title: 'Free GST & Electrical Wire Coil + Meter Calculator — India | SmartGodown',
     description:
       'Calculate CGST/SGST/IGST splits (Inclusive/Exclusive + Sec 170 rounding) and mixed Wire Coil + Loose Meter or Box + Piece rates in your browser.',
     breadcrumbLabel: 'Free GST & Wire Calculator',
@@ -137,9 +137,9 @@ export const ROUTE_SEO_LIST: RouteSeoConfig[] = [
   },
   {
     path: '/compare',
-    title: 'SmartGodown vs TallyPrime: Offline Counter ERP + Tally XML',
+    title: 'SmartGodown vs Tally & Cloud Billing — Offline GST ERP Comparison',
     description:
-      'Compare SmartGodown Offline vs TallyPrime, cloud apps & Excel for COIL+MTR counter billing, Site Challans, staff PIN lock & CA Tally XML.',
+      'Compare SmartGodown Offline vs TallyPrime, cloud billing apps & Excel for COIL+MTR counter billing, Site Challans, staff PIN lock & CA Tally XML.',
     breadcrumbLabel: 'SmartGodown vs TallyPrime',
     screenshot: '/screenshots/pos-coil-mtr-upi.png',
     faqs: COMPARE_FAQS,
@@ -191,7 +191,7 @@ export const ROUTE_SEO_LIST: RouteSeoConfig[] = [
   },
   {
     path: '/contact',
-    title: 'Contact & Book Shop Demo (Pune & India) | SmartGodown',
+    title: 'Contact & Book Pune Shop Demo | SmartGodown',
     description:
       'Book a live SmartGodown offline GST billing demo in Pune or over AnyDesk, request Machine-ID activation, or connect with Thinkstacktechnologies support.',
     breadcrumbLabel: 'Contact & Demo',

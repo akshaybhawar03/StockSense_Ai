@@ -4,7 +4,7 @@ import { SeoHead } from '@/app/components/SeoHead';
 import { InstallerTrustLine } from '@/app/components/InstallerTrustLine';
 import { FaqAccordionSection } from '@/app/components/FaqAccordionSection';
 import { GUIDE_FAQS, getRouteSeo } from '@/data/seoMeta';
-import { trackEvent } from '@/lib/analytics';
+import { trackEvent, triggerTrialDownload } from '@/lib/analytics';
 
 export function HowItWorks() {
   const seo = getRouteSeo('/guide')!;
@@ -37,7 +37,8 @@ export function HowItWorks() {
               <strong>Step 1:</strong>{' '}
               <a
                 href={SITE_CONFIG.downloadUrl}
-                onClick={() => trackEvent('trial_download', { location: 'guide_step1' })}
+                download
+                onClick={() => triggerTrialDownload('guide_step1')}
                 className="text-blue-600 font-semibold underline"
               >
                 Download SmartGodown-1.0.0-x64.exe
@@ -64,7 +65,12 @@ export function HowItWorks() {
             <li>Open <strong>Inventory → Warehouses</strong>: verify your Main Shop and add a Back Godown if needed.</li>
             <li>
               Open <strong>Inventory → Import</strong>: upload your CSV/Excel sheet—or test with{' '}
-              <a href={SITE_CONFIG.sampleCsvUrl} download className="text-blue-600 font-semibold underline">
+              <a
+                href={SITE_CONFIG.sampleCsvUrl}
+                download
+                onClick={() => trackEvent('sample_csv_download', { button_location: 'guide_step2' })}
+                className="text-blue-600 font-semibold underline"
+              >
                 sample-electrical-hardware.csv
               </a>.
             </li>

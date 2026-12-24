@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { PostDownloadModal } from './components/PostDownloadModal';
 import { Toaster } from './components/ui/sonner';
 
 export function Layout() {
@@ -31,6 +32,7 @@ export function Layout() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <PostDownloadModal />
       <Toaster />
     </div>
   );

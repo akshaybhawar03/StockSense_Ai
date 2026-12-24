@@ -23,7 +23,7 @@ import { SeoHead } from '@/app/components/SeoHead';
 import { InstallerTrustLine } from '@/app/components/InstallerTrustLine';
 import { FaqAccordionSection } from '@/app/components/FaqAccordionSection';
 import { HOME_FAQS, getRouteSeo } from '@/data/seoMeta';
-import { trackEvent, buildSendToPcWhatsAppUrl } from '@/lib/analytics';
+import { trackEvent, triggerTrialDownload, buildSendToPcWhatsAppUrl } from '@/lib/analytics';
 
 const APP_PREVIEWS = [
   {
@@ -135,7 +135,8 @@ export function Home() {
             <div className="flex flex-wrap gap-3 pt-1">
               <a
                 href={SITE_CONFIG.downloadUrl}
-                onClick={() => trackEvent('trial_download', { location: 'hero' })}
+                download
+                onClick={() => triggerTrialDownload('hero')}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition-colors"
               >
                 <Download className="w-4 h-4" />
@@ -145,7 +146,7 @@ export function Home() {
                 href={SITE_CONFIG.screenshotsPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent('pdf_tour_open', { location: 'hero' })}
+                onClick={() => trackEvent('pdf_tour_download', { button_location: 'hero' })}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-colors"
               >
                 <FileText className="w-4 h-4" />
@@ -155,7 +156,7 @@ export function Home() {
                 href={buildWhatsAppUrl('Namaste! I want a demo / 14-day free trial of SmartGodown Offline ERP.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent('whatsapp_click', { location: 'hero' })}
+                onClick={() => trackEvent('whatsapp_click', { button_location: 'hero' })}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-semibold text-sm transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-emerald-600" />
@@ -176,7 +177,7 @@ export function Home() {
                 href={buildSendToPcWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent('whatsapp_click', { location: 'hero_mobile_send_to_pc' })}
+                onClick={() => trackEvent('send_to_pc_click', { button_location: 'hero_mobile_send_to_pc' })}
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-xs"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -287,7 +288,7 @@ export function Home() {
                   href={SITE_CONFIG.screenshotsPdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackEvent('pdf_tour_open', { location: 'hero_preview_footer' })}
+                  onClick={() => trackEvent('pdf_tour_download', { button_location: 'hero_preview_footer' })}
                   className="text-xs font-bold text-blue-600 hover:underline shrink-0"
                 >
                   All 24 Screens →
@@ -425,7 +426,8 @@ export function Home() {
             </div>
             <a
               href={SITE_CONFIG.downloadUrl}
-              onClick={() => trackEvent('trial_download', { location: 'home_pricing_trial' })}
+              download
+              onClick={() => triggerTrialDownload('home_pricing_trial')}
               className="mt-6 w-full text-center py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm text-slate-900"
             >
               Download Free Trial
@@ -594,7 +596,7 @@ export function Home() {
               href={buildWhatsAppUrl(buildActivationMessage())}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent('whatsapp_click', { location: 'home_activation' })}
+              onClick={() => trackEvent('whatsapp_click', { button_location: 'home_activation' })}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm"
             >
               <MessageCircle className="w-4 h-4" />

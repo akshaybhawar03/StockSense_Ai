@@ -5,7 +5,7 @@ import { SeoHead } from '@/app/components/SeoHead';
 import { InstallerTrustLine } from '@/app/components/InstallerTrustLine';
 import { FaqAccordionSection } from '@/app/components/FaqAccordionSection';
 import { COMPARE_FAQS, getRouteSeo } from '@/data/seoMeta';
-import { trackEvent } from '@/lib/analytics';
+import { trackEvent, triggerTrialDownload } from '@/lib/analytics';
 
 const ROWS = [
   ['Works 100% Offline Inside Godowns', 'Yes (Local WAL SQLite)', 'Yes (Local)', 'Partial / Cloud Sync', 'Yes, prone to corruption'],
@@ -93,7 +93,7 @@ export function Compare() {
               <a
                 href={SITE_CONFIG.sampleTallyXmlUrl}
                 download
-                onClick={() => trackEvent('sample_tally_xml_download', { location: 'compare_ca_card' })}
+                onClick={() => trackEvent('sample_tally_xml_download', { button_location: 'compare_ca_card' })}
                 className="inline-flex items-center gap-1.5 mt-2.5 text-xs font-bold text-blue-700 hover:text-blue-900 underline"
               >
                 <Download className="w-3.5 h-3.5" /> Download Sample Month TallyPrime XML Pack
@@ -125,7 +125,8 @@ export function Compare() {
           <div className="flex flex-wrap gap-3">
             <a
               href={SITE_CONFIG.downloadUrl}
-              onClick={() => trackEvent('trial_download', { location: 'compare_bottom_cta' })}
+              download
+              onClick={() => triggerTrialDownload('compare_bottom_cta')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 font-bold text-sm"
             >
               <Download className="w-4 h-4" /> Download 14-Day Trial

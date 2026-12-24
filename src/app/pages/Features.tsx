@@ -3,7 +3,7 @@ import { Download, FileText, FileSpreadsheet } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { SeoHead } from '@/app/components/SeoHead';
 import { InstallerTrustLine } from '@/app/components/InstallerTrustLine';
-import { trackEvent } from '@/lib/analytics';
+import { trackEvent, triggerTrialDownload } from '@/lib/analytics';
 import { getRouteSeo } from '@/data/seoMeta';
 
 const MODULES = [
@@ -117,7 +117,8 @@ export function Features() {
         <div className="flex flex-wrap gap-3 mb-4">
           <a
             href={SITE_CONFIG.downloadUrl}
-            onClick={() => trackEvent('trial_download', { location: 'features_page' })}
+            download
+            onClick={() => triggerTrialDownload('features_page')}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm"
           >
             <Download className="w-4 h-4" />
@@ -127,7 +128,7 @@ export function Features() {
             href={SITE_CONFIG.screenshotsPdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('pdf_tour_open', { location: 'features_page' })}
+            onClick={() => trackEvent('pdf_tour_download', { button_location: 'features_page' })}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm"
           >
             <FileText className="w-4 h-4" />
@@ -136,6 +137,7 @@ export function Features() {
           <a
             href={SITE_CONFIG.sampleCsvUrl}
             download
+            onClick={() => trackEvent('sample_csv_download', { button_location: 'features_page' })}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-900 font-semibold text-sm"
           >
             <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
