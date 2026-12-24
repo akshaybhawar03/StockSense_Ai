@@ -2,7 +2,9 @@ import { Link } from 'react-router';
 import { Download, FileText, FileSpreadsheet } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { SeoHead } from '@/app/components/SeoHead';
+import { InstallerTrustLine } from '@/app/components/InstallerTrustLine';
 import { trackEvent } from '@/lib/analytics';
+import { getRouteSeo } from '@/data/seoMeta';
 
 const MODULES = [
   {
@@ -92,12 +94,14 @@ const MODULES = [
 ];
 
 export function Features() {
+  const seo = getRouteSeo('/features')!;
+
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
       <SeoHead
-        title="All 10 Offline ERP Modules — POS, Godown Stock, Delivery Challans & GST | SmartGodown"
-        description="Explore all 10 SmartGodown desktop modules: 2 COIL + 15 MTR billing, Multi-Godown transfers, Delivery Challans, Cashbook Galla Tally, GSTR-1/2B/3B JSON & Tally XML."
-        canonicalPath="/features"
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.path}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">
@@ -138,9 +142,12 @@ export function Features() {
             Download Sample Electrical CSV
           </a>
         </div>
-        <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3.5 py-2 mb-8 max-w-2xl">
-          <strong>Windows Install Tip:</strong> If Windows SmartScreen pops up on first launch, click <strong>More info → Run anyway</strong>.
-        </p>
+        <div className="space-y-2 mb-8 max-w-2xl">
+          <InstallerTrustLine />
+          <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3.5 py-2">
+            <strong>Windows Install Tip:</strong> If Windows SmartScreen pops up on first launch, click <strong>More info → Run anyway</strong>.
+          </p>
+        </div>
 
         <div className="grid md:grid-cols-2 gap-5">
           {MODULES.map((mod) => (

@@ -39,6 +39,8 @@ export function Navbar() {
             <img
               src="/logos/main-logo.jpeg"
               alt="SmartGodown Logo"
+              width={36}
+              height={36}
               className="w-9 h-9 rounded-lg object-contain"
             />
             <span className="font-extrabold text-xl text-slate-900 tracking-tight">

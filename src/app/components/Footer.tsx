@@ -13,6 +13,8 @@ export function Footer() {
               <img
                 src="/logos/main-logo.jpeg"
                 alt="SmartGodown Logo"
+                width={36}
+                height={36}
                 className="w-9 h-9 rounded-lg object-contain bg-white p-0.5"
               />
               <div>

@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router';
+import { Navigate, type RouteObject } from 'react-router';
 import { Layout } from './Layout';
 import { Home } from './pages/Home';
 import { Features } from './pages/Features';
@@ -8,6 +8,7 @@ import { Calculator } from './pages/Calculator';
 import { Compare } from './pages/Compare';
 import { Contact } from './pages/Contact';
 import { PrivacyPolicy, TermsOfService } from './pages/LegalPages';
+import { NotFound } from './pages/NotFound';
 import {
   ElectricalShopPage,
   HardwarePlumbingPage,
@@ -15,7 +16,7 @@ import {
   OfflineBillingPage,
 } from './components/NicheLandingPage';
 
-export const router = createBrowserRouter([
+export const routeObjects: RouteObject[] = [
   {
     path: '/',
     Component: Layout,
@@ -24,7 +25,7 @@ export const router = createBrowserRouter([
       { path: 'features', Component: Features },
       { path: 'pricing', Component: Pricing },
       { path: 'guide', Component: HowItWorks },
-      { path: 'how-it-works', Component: HowItWorks },
+      { path: 'how-it-works', element: <Navigate to="/guide" replace /> },
       { path: 'calculator', Component: Calculator },
       { path: 'compare', Component: Compare },
       { path: 'contact', Component: Contact },
@@ -34,7 +35,7 @@ export const router = createBrowserRouter([
       { path: 'hardware-plumbing-billing-software', Component: HardwarePlumbingPage },
       { path: 'delivery-challan-gst-invoice-software', Component: DeliveryChallanPage },
       { path: 'offline-billing-software-without-internet', Component: OfflineBillingPage },
-      { path: '*', Component: Home },
+      { path: '*', Component: NotFound },
     ],
   },
-]);
+];

@@ -3,6 +3,8 @@ import { Link } from 'react-router';
 import { Download, ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { SeoHead } from '@/app/components/SeoHead';
+import { FaqAccordionSection } from '@/app/components/FaqAccordionSection';
+import { CALCULATOR_FAQS, getRouteSeo } from '@/data/seoMeta';
 import { trackEvent } from '@/lib/analytics';
 
 function formatINR(value: number): string {
@@ -52,12 +54,14 @@ export function Calculator() {
   const unitGstAmt = unitTaxable * (Math.max(0, unitGst) / 100);
   const unitGrandTotal = Math.round(unitTaxable + unitGstAmt);
 
+  const seo = getRouteSeo('/calculator')!;
+
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
       <SeoHead
-        title="Free GST & Wire (Coil + Meter) Calculator for Indian Distributors | SmartGodown"
-        description="Calculate exact CGST/SGST/IGST splits (Inclusive or Exclusive + Sec 170 rounding) and Coil + Loose Meter / Box + Piece pricing instantly in your browser."
-        canonicalPath="/calculator"
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.path}
       />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
@@ -97,8 +101,10 @@ export function Calculator() {
             <h2 className="text-lg font-bold mb-4">1. Indian GST Tax &amp; Split Calculator</h2>
             <div className="grid grid-cols-2 gap-3 mb-3">
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">Amount (₹)</label>
+                <label htmlFor="calc-gst-amount" className="block text-xs font-bold text-slate-600 mb-1">Amount (₹)</label>
                 <input
+                  id="calc-gst-amount"
+                  name="gstAmount"
                   type="number"
                   min={0}
                   step="0.01"
@@ -108,8 +114,10 @@ export function Calculator() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">GST Slab (%)</label>
+                <label htmlFor="calc-gst-rate" className="block text-xs font-bold text-slate-600 mb-1">GST Slab (%)</label>
                 <select
+                  id="calc-gst-rate"
+                  name="gstRate"
                   value={gstRate}
                   onChange={(e) => setGstRate(Number(e.target.value))}
                   className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 text-sm"
@@ -128,8 +136,10 @@ export function Calculator() {
 
             <div className="grid grid-cols-2 gap-3 mb-3">
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">Rate Mode</label>
+                <label htmlFor="calc-gst-mode" className="block text-xs font-bold text-slate-600 mb-1">Rate Mode</label>
                 <select
+                  id="calc-gst-mode"
+                  name="gstMode"
                   value={gstMode}
                   onChange={(e) => setGstMode(e.target.value as 'excl' | 'incl')}
                   className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 text-sm"
@@ -139,8 +149,10 @@ export function Calculator() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">Supply Type</label>
+                <label htmlFor="calc-gst-regime" className="block text-xs font-bold text-slate-600 mb-1">Supply Type</label>
                 <select
+                  id="calc-gst-regime"
+                  name="gstRegime"
                   value={gstRegime}
                   onChange={(e) => setGstRegime(e.target.value as 'intra' | 'inter')}
                   className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 text-sm"
@@ -153,8 +165,10 @@ export function Calculator() {
 
             <div className="grid grid-cols-2 gap-3 mb-4">
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">Comp. Cess (%)</label>
+                <label htmlFor="calc-cess-rate" className="block text-xs font-bold text-slate-600 mb-1">Comp. Cess (%)</label>
                 <input
+                  id="calc-cess-rate"
+                  name="cessRate"
                   type="number"
                   min={0}
                   step="0.1"
@@ -164,8 +178,10 @@ export function Calculator() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">Sec 170 Rounding</label>
+                <label htmlFor="calc-sec170" className="block text-xs font-bold text-slate-600 mb-1">Sec 170 Rounding</label>
                 <select
+                  id="calc-sec170"
+                  name="roundSec170"
                   value={roundSec170 ? 'yes' : 'no'}
                   onChange={(e) => setRoundSec170(e.target.value === 'yes')}
                   className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 text-sm"
@@ -222,8 +238,10 @@ export function Calculator() {
             <h2 className="text-lg font-bold mb-4">2. Coil + Loose Meter / Box + Piece Calculator</h2>
             <div className="grid grid-cols-2 gap-3 mb-3">
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">Rate per Coil / Box (₹)</label>
+                <label htmlFor="calc-pack-rate" className="block text-xs font-bold text-slate-600 mb-1">Rate per Coil / Box (₹)</label>
                 <input
+                  id="calc-pack-rate"
+                  name="packRate"
                   type="number"
                   min={0}
                   step="0.01"
@@ -233,8 +251,10 @@ export function Calculator() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">Meters / Coil (or Pcs / Box)</label>
+                <label htmlFor="calc-conv-factor" className="block text-xs font-bold text-slate-600 mb-1">Meters / Coil (or Pcs / Box)</label>
                 <input
+                  id="calc-conv-factor"
+                  name="convFactor"
                   type="number"
                   min={1}
                   step={1}
@@ -247,8 +267,10 @@ export function Calculator() {
 
             <div className="grid grid-cols-2 gap-3 mb-3">
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">Full Coils / Boxes Sold</label>
+                <label htmlFor="calc-major-qty" className="block text-xs font-bold text-slate-600 mb-1">Full Coils / Boxes Sold</label>
                 <input
+                  id="calc-major-qty"
+                  name="majorQty"
                   type="number"
                   min={0}
                   step={1}
@@ -258,8 +280,10 @@ export function Calculator() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">Loose Meters / Pieces Sold</label>
+                <label htmlFor="calc-loose-qty" className="block text-xs font-bold text-slate-600 mb-1">Loose Meters / Pieces Sold</label>
                 <input
+                  id="calc-loose-qty"
+                  name="looseQty"
                   type="number"
                   min={0}
                   step="0.1"
@@ -272,8 +296,10 @@ export function Calculator() {
 
             <div className="grid grid-cols-2 gap-3 mb-4">
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">Add GST (%)</label>
+                <label htmlFor="calc-unit-gst" className="block text-xs font-bold text-slate-600 mb-1">Add GST (%)</label>
                 <input
+                  id="calc-unit-gst"
+                  name="unitGst"
                   type="number"
                   min={0}
                   step="0.1"
@@ -283,8 +309,10 @@ export function Calculator() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">Party Discount (%)</label>
+                <label htmlFor="calc-unit-disc" className="block text-xs font-bold text-slate-600 mb-1">Party Discount (%)</label>
                 <input
+                  id="calc-unit-disc"
+                  name="unitDisc"
                   type="number"
                   min={0}
                   max={100}
@@ -343,6 +371,12 @@ export function Calculator() {
             </Link>
           </div>
         </div>
+
+        <FaqAccordionSection
+          heading="GST & Wire Calculator FAQs"
+          faqs={CALCULATOR_FAQS}
+          className="mt-10"
+        />
       </div>
     </div>
   );

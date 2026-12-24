@@ -3,24 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="google-site-verification" content="QNjywm7IfMS8eKQyHFflVzJD6iG3Bb6MzkRoY0dSgLw" />
     <meta name="google-site-verification" content="CbghKbXWgwbzBBag5iq7GHirBuqPdACAMccbpfSepF8" />
     <meta
       name="description"
-      content="SmartGodown (smartgodown.in) is 100% offline Windows GST billing, COIL + MTR multi-unit stock, Delivery Challan, and Godown ERP built for Indian Electrical, Hardware & Plumbing wholesalers."
+      content="100% offline Windows GST billing, COIL + MTR stock conversion, Site Delivery Challans, Dynamic UPI QR & CA-ready Tally XML for Indian shops. Free 14-day trial."
     />
     <link rel="canonical" href="https://smartgodown.in/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SmartGodown" />
-    <meta property="og:title" content="Electrical Shop Billing Software (COIL + MTR) | Offline GST ERP — SmartGodown" />
+    <meta property="og:title" content="SmartGodown: Offline GST Billing & Godown ERP (Windows)" />
     <meta
       property="og:description"
-      content="Fast offline Windows GST billing, mixed COIL + MTR conversion, Site Delivery Challans, Dynamic UPI QR, and CA-ready GSTR-1/2B/3B + Tally XML. Free 14-day trial."
+      content="100% offline Windows GST billing, COIL + MTR stock conversion, Site Delivery Challans, Dynamic UPI QR & CA-ready Tally XML for Indian shops. Free 14-day trial."
     />
     <meta property="og:url" content="https://smartgodown.in/" />
     <meta property="og:image" content="https://smartgodown.in/screenshots/pos-coil-mtr-upi.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SmartGodown: Offline GST Billing & Godown ERP (Windows)" />
+    <meta
+      name="twitter:description"
+      content="100% offline Windows GST billing, COIL + MTR stock conversion, Site Delivery Challans, Dynamic UPI QR & CA-ready Tally XML for Indian shops. Free 14-day trial."
+    />
+    <meta name="twitter:image" content="https://smartgodown.in/screenshots/pos-coil-mtr-upi.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/jpeg" href="/logos/main-logo.jpeg" />
-    <title>Electrical Shop Billing Software (COIL + MTR) | Offline GST ERP — SmartGodown</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    />
+    <title>SmartGodown: Offline GST Billing &amp; Godown ERP (Windows)</title>
 
     <!-- Google Analytics 4 (GA4) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZL364GW4PW"></script>
@@ -31,46 +46,11 @@
       gtag('config', 'G-ZL364GW4PW', { send_page_view: false });
     </script>
 
-    <!-- SoftwareApplication Schema (JSON-LD) -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "SmartGodown Offline ERP",
-        "operatingSystem": "Windows 10, Windows 11",
-        "applicationCategory": "BusinessApplication",
-        "softwareVersion": "1.0.0",
-        "url": "https://smartgodown.in/",
-        "downloadUrl": "https://smartgodown.in/downloads/SmartGodown-1.0.0-x64.exe?v=6",
-        "screenshot": "https://smartgodown.in/screenshots/pos-coil-mtr-upi.png",
-        "description": "100% offline Windows GST billing, COIL + MTR multi-unit stock management, Per-Godown Dead Stock, 2-PC Shop Wi-Fi LAN POS, Owner Mobile Companion & CA-ready TallyPrime XML ERP for Indian Electrical, Hardware, Plumbing & Sanitaryware shops.",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Thinkstacktechnologies",
-          "url": "https://smartgodown.in/",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Flat No. 12, Shivraj Park, Trimurti Chowk, Katraj",
-            "addressLocality": "Pune",
-            "addressRegion": "Maharashtra",
-            "postalCode": "411046",
-            "addressCountry": "IN"
-          },
-          "telephone": "+91-99211-39448",
-          "email": "support@smartgodown.in"
-        },
-        "offers": {
-          "@type": "AggregateOffer",
-          "priceCurrency": "INR",
-          "lowPrice": "2999",
-          "highPrice": "11999",
-          "offerCount": "3"
-        }
-      }
-    </script>
+    <!-- Structured Data (JSON-LD) -->
+    <script id="smartgodown-jsonld" type="application/ld+json">{}</script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root" data-ssr-route="__TEMPLATE__"><!--ssr-outlet--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

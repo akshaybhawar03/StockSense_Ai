@@ -9,6 +9,7 @@ import emailjs from '@emailjs/browser';
 import { SITE_CONFIG, buildWhatsAppUrl } from '@/config/site';
 import { SeoHead } from '@/app/components/SeoHead';
 import { trackEvent } from '@/lib/analytics';
+import { getRouteSeo } from '@/data/seoMeta';
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -55,12 +56,14 @@ export function Contact() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
+  const seo = getRouteSeo('/contact')!;
+
   return (
     <div className="min-h-screen bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
       <SeoHead
-        title="Contact & Book Shop Demo (Pune & India) | SmartGodown"
-        description="Book a live SmartGodown offline GST billing demo in Pune or over AnyDesk, request Machine-ID activation, or partner as a CA / GST consultant."
-        canonicalPath="/contact"
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.path}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
@@ -138,27 +141,27 @@ export function Contact() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Name *</label>
-                    <Input name="name" value={formData.name} onChange={handleChange} placeholder="Your full name" disabled={isSubmitting} required />
+                    <label htmlFor="contact-name" className="block text-xs font-bold text-slate-600 mb-1">Name *</label>
+                    <Input id="contact-name" name="name" autoComplete="name" value={formData.name} onChange={handleChange} placeholder="Your full name" disabled={isSubmitting} required />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Email *</label>
-                    <Input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="your@email.com" disabled={isSubmitting} required />
+                    <label htmlFor="contact-email" className="block text-xs font-bold text-slate-600 mb-1">Email *</label>
+                    <Input id="contact-email" type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} placeholder="your@email.com" disabled={isSubmitting} required />
                   </div>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Phone / WhatsApp</label>
-                    <Input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder={SITE_CONFIG.phoneDisplay} disabled={isSubmitting} />
+                    <label htmlFor="contact-phone" className="block text-xs font-bold text-slate-600 mb-1">Phone / WhatsApp</label>
+                    <Input id="contact-phone" type="tel" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange} placeholder={SITE_CONFIG.phoneDisplay} disabled={isSubmitting} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Subject *</label>
-                    <Input name="subject" value={formData.subject} onChange={handleChange} placeholder="Demo / License / CA Partnership" disabled={isSubmitting} required />
+                    <label htmlFor="contact-subject" className="block text-xs font-bold text-slate-600 mb-1">Subject *</label>
+                    <Input id="contact-subject" name="subject" autoComplete="off" value={formData.subject} onChange={handleChange} placeholder="Demo / License / CA Partnership" disabled={isSubmitting} required />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">Message *</label>
-                  <Textarea name="message" value={formData.message} onChange={handleChange} placeholder="Tell us your trade (Electrical / Hardware / Plumbing) and city..." rows={5} disabled={isSubmitting} required />
+                  <label htmlFor="contact-message" className="block text-xs font-bold text-slate-600 mb-1">Message *</label>
+                  <Textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} placeholder="Tell us your trade (Electrical / Hardware / Plumbing) and city..." rows={5} disabled={isSubmitting} required />
                 </div>
                 <Button type="submit" disabled={isSubmitting} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold gap-2 py-5">
                   {isSubmitting ? <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</> : <><Send className="w-4 h-4" /> Send Message</>}

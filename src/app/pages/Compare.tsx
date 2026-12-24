@@ -2,6 +2,9 @@ import { Link } from 'react-router';
 import { Download } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { SeoHead } from '@/app/components/SeoHead';
+import { InstallerTrustLine } from '@/app/components/InstallerTrustLine';
+import { FaqAccordionSection } from '@/app/components/FaqAccordionSection';
+import { COMPARE_FAQS, getRouteSeo } from '@/data/seoMeta';
 import { trackEvent } from '@/lib/analytics';
 
 const ROWS = [
@@ -17,12 +20,14 @@ const ROWS = [
 ];
 
 export function Compare() {
+  const seo = getRouteSeo('/compare')!;
+
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
       <SeoHead
-        title="SmartGodown vs TallyPrime vs Cloud Billing vs Excel | Counter ERP Comparison"
-        description="Compare SmartGodown Offline vs TallyPrime, cloud apps & Excel for COIL + MTR counter billing, Delivery Challans, staff PIN protection, and 1-click CA Tally XML export."
-        canonicalPath="/compare"
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.path}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">
@@ -101,29 +106,21 @@ export function Compare() {
               </p>
             </div>
           </div>
-
-          <div className="border-t border-slate-200 pt-5 grid md:grid-cols-2 gap-4 text-xs">
-            <div className="rounded-xl bg-blue-50/60 border border-blue-100 p-4">
-              <p className="font-bold text-slate-900 mb-1">Tally mein XML import hota hai kya?</p>
-              <p className="text-slate-600 leading-relaxed">
-                Haan. SmartGodown se aap Tally-compatible XML vouchers aur Tally Master Party import dono use kar sakte hain — CA ko alag se bill type karne ki zaroorat nahi padti.
-              </p>
-            </div>
-            <div className="rounded-xl bg-blue-50/60 border border-blue-100 p-4">
-              <p className="font-bold text-slate-900 mb-1">Electrical dukaan ke liye SmartGodown vs Tally better kyun hai?</p>
-              <p className="text-slate-600 leading-relaxed">
-                Counter par COIL + loose MTR billing, Dynamic UPI QR, 58/80mm thermal slip, Delivery Challan Site Returns aur Multi-Godown bina Tally training ke turant chalu ho jata hai.
-              </p>
-            </div>
-          </div>
         </div>
 
+        <FaqAccordionSection
+          heading="SmartGodown vs TallyPrime — Common Questions"
+          faqs={COMPARE_FAQS}
+          className="mt-10"
+        />
+
         <div className="mt-8 bg-gradient-to-r from-slate-900 to-blue-900 text-white rounded-2xl p-6 sm:p-8 flex flex-wrap justify-between items-center gap-4">
-          <div>
+          <div className="space-y-2">
             <h3 className="text-xl font-bold mb-1">Already Using Tally or Excel? Start Without Re-Typing!</h3>
             <p className="text-sm text-slate-300">
               Upload your existing Excel SKU sheet in 2 minutes, test mixed-unit billing for 14 days free, and export Tally XML straight to your CA.
             </p>
+            <InstallerTrustLine compact dark />
           </div>
           <div className="flex flex-wrap gap-3">
             <a

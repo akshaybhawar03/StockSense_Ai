@@ -1,13 +1,16 @@
 import { SITE_CONFIG } from '@/config/site';
 import { SeoHead } from '@/app/components/SeoHead';
+import { getRouteSeo } from '@/data/seoMeta';
 
 export function PrivacyPolicy() {
+  const seo = getRouteSeo('/privacy')!;
+
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
       <SeoHead
-        title="Privacy Policy | SmartGodown by Thinkstacktechnologies"
-        description="Read how SmartGodown keeps 100% of billing, stock, and customer data locally on your Windows PC. Operated by Thinkstacktechnologies, Pune."
-        canonicalPath="/privacy"
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.path}
       />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <h1 className="text-3xl font-extrabold">Privacy Policy</h1>
@@ -45,12 +48,14 @@ export function PrivacyPolicy() {
 }
 
 export function TermsOfService() {
+  const seo = getRouteSeo('/terms')!;
+
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
       <SeoHead
-        title="Software License & Commercial Terms | SmartGodown"
-        description="Commercial license terms for SmartGodown 14-day free trial, Standard Retail, Distributor Pro, and 3-Year Pro Shield plans by Thinkstacktechnologies."
-        canonicalPath="/terms"
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.path}
       />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <h1 className="text-3xl font-extrabold">Software License &amp; Commercial Terms</h1>

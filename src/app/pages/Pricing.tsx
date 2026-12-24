@@ -2,15 +2,19 @@ import { Link } from 'react-router';
 import { CheckCircle2, Download, MessageCircle } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '@/config/site';
 import { SeoHead } from '@/app/components/SeoHead';
+import { InstallerTrustLine } from '@/app/components/InstallerTrustLine';
 import { trackEvent } from '@/lib/analytics';
+import { getRouteSeo } from '@/data/seoMeta';
 
 export function Pricing() {
+  const seo = getRouteSeo('/pricing')!;
+
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
       <SeoHead
-        title="SmartGodown Offline Pricing — ₹2,999/yr to ₹11,999 3-Year Pro Shield | Windows GST ERP"
-        description="Transparent offline Windows billing & inventory ERP plans: 14-day free trial ₹0, Standard Retail ₹2,999/yr, Distributor Pro ₹4,999/yr, 3-Year Pro Shield ₹11,999 (includes free Done-For-You setup)."
-        canonicalPath="/pricing"
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.path}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">
@@ -46,6 +50,9 @@ export function Pricing() {
             <p className="mt-2 text-[11px] text-slate-500 text-center">
               If SmartScreen prompts: More info → Run anyway
             </p>
+            <div className="mt-2 flex justify-center">
+              <InstallerTrustLine compact />
+            </div>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">

@@ -7,11 +7,13 @@ import {
   ShieldCheck,
   Smartphone,
   ArrowRight,
-  ChevronDown,
   FileSpreadsheet,
 } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '@/config/site';
 import { SeoHead } from '@/app/components/SeoHead';
+import { InstallerTrustLine } from '@/app/components/InstallerTrustLine';
+import { FaqAccordionSection } from '@/app/components/FaqAccordionSection';
+import { getRouteSeo } from '@/data/seoMeta';
 import { trackEvent, buildSendToPcWhatsAppUrl } from '@/lib/analytics';
 import { NICHE_PAGES, type NichePageConfig } from '@/data/nichePages';
 
@@ -23,11 +25,13 @@ const OTHER_LINKS = [
 ];
 
 export function NicheLandingPage({ config }: { config: NichePageConfig }) {
+  const seo = getRouteSeo(config.slug);
+
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
       <SeoHead
-        title={config.seoTitle}
-        description={config.seoDescription}
+        title={seo?.title ?? config.seoTitle}
+        description={seo?.description ?? config.seoDescription}
         canonicalPath={config.slug}
       />
 
@@ -93,11 +97,14 @@ export function NicheLandingPage({ config }: { config: NichePageConfig }) {
               </a>
             </div>
 
-            <div className="inline-flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-950">
-              <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-              <span>
-                <strong>Windows SmartScreen Tip:</strong> If Windows shows <em>&ldquo;Windows protected your PC&rdquo;</em> on launch, click <strong>More info → Run anyway</strong>. Built by {SITE_CONFIG.legalEntity} (Pune).
-              </span>
+            <div className="space-y-2.5">
+              <InstallerTrustLine />
+              <div className="inline-flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-950">
+                <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                <span>
+                  <strong>Windows SmartScreen Tip:</strong> If Windows shows <em>&ldquo;Windows protected your PC&rdquo;</em> on launch, click <strong>More info → Run anyway</strong>. Built by {SITE_CONFIG.legalEntity} (Pune).
+                </span>
+              </div>
             </div>
           </div>
 
@@ -111,6 +118,9 @@ export function NicheLandingPage({ config }: { config: NichePageConfig }) {
                 <img
                   src={config.screenshotSrc}
                   alt={config.screenshotAlt}
+                  width={1367}
+                  height={860}
+                  {...({ fetchpriority: 'high' } as Record<string, string>)}
                   className="w-full h-auto rounded-xl border border-slate-300 shadow-xs"
                 />
               </div>
@@ -192,20 +202,10 @@ export function NicheLandingPage({ config }: { config: NichePageConfig }) {
       </section>
 
       {/* FAQs (English + Hinglish) */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <h2 className="text-2xl font-extrabold text-slate-900 mb-5">Common Shopkeeper Questions (English &amp; Hinglish)</h2>
-        <div className="space-y-3">
-          {config.faqs.map((item, idx) => (
-            <details key={item.q} open={idx === 0} className="group bg-white border border-slate-200 rounded-xl p-4">
-              <summary className="font-bold text-slate-900 cursor-pointer flex justify-between items-center list-none">
-                <span>{item.q}</span>
-                <ChevronDown className="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform shrink-0 ml-2" />
-              </summary>
-              <p className="text-sm text-slate-600 mt-3 leading-relaxed">{item.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <FaqAccordionSection
+        heading="Common Shopkeeper Questions (English & Hinglish)"
+        faqs={config.faqs}
+      />
 
       {/* Explore Other Workflows & Free Calculator */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">

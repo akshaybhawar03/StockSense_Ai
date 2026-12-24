@@ -23,6 +23,7 @@ export function trackEvent(
       window.gtag('event', eventName, {
         ...params,
         page_path: window.location.pathname,
+        transport_type: 'beacon',
       });
     }
   } catch {
@@ -33,10 +34,11 @@ export function trackEvent(
 export function trackPageView(path: string, title: string): void {
   try {
     if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      const normalizedPath = path === '/' ? '/' : path.replace(/\/+$/, '');
       window.gtag('event', 'page_view', {
         page_title: title,
-        page_location: `${SITE_CONFIG.domain}${path}`,
-        page_path: path,
+        page_location: `${SITE_CONFIG.domain}${normalizedPath}`,
+        page_path: normalizedPath,
       });
     }
   } catch {
@@ -46,6 +48,6 @@ export function trackPageView(path: string, title: string): void {
 
 export function buildSendToPcWhatsAppUrl(): string {
   return buildWhatsAppUrl(
-    `SmartGodown Windows 14-Day Free Trial Link (Open on Shop PC):\n${SITE_CONFIG.domain}${SITE_CONFIG.downloadUrl}\n\nInstall Tip: If Windows SmartScreen appears, click "More info" -> "Run anyway".\nNeed help importing your Excel sheet? Reply here!`
+    `SmartGodown Windows 14-Day Free Trial Link (Open on Shop PC):\n${SITE_CONFIG.canonicalDownloadUrl}\n\nInstall Tip: If Windows SmartScreen appears, click "More info" -> "Run anyway".\nNeed help importing your Excel sheet? Reply here!`
   );
 }

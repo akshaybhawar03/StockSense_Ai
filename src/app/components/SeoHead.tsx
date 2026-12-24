@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
-import { SITE_CONFIG } from '@/config/site';
 import { trackPageView } from '@/lib/analytics';
+import { buildJsonLdGraph, getCanonicalUrl, normalizeRoutePath } from '@/data/seoMeta';
 
 interface SeoHeadProps {
   title: string;
   description: string;
   canonicalPath: string;
+  noindex?: boolean;
 }
 
 function upsertMeta(selector: string, attr: 'name' | 'property', key: string, content: string): void {
@@ -18,15 +19,24 @@ function upsertMeta(selector: string, attr: 'name' | 'property', key: string, co
   el.setAttribute('content', content);
 }
 
-export function SeoHead({ title, description, canonicalPath }: SeoHeadProps) {
+export function SeoHead({ title, description, canonicalPath, noindex = false }: SeoHeadProps) {
   useEffect(() => {
-    document.title = title;
-    const canonicalUrl = `${SITE_CONFIG.domain}${canonicalPath === '/' ? '/' : canonicalPath}`;
+    const normPath = normalizeRoutePath(canonicalPath);
+    const canonicalUrl = getCanonicalUrl(normPath);
 
+    document.title = title;
     upsertMeta('meta[name="description"]', 'name', 'description', description);
+    upsertMeta(
+      'meta[name="robots"]',
+      'name',
+      'robots',
+      noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'
+    );
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
     upsertMeta('meta[property="og:description"]', 'property', 'og:description', description);
     upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
@@ -36,8 +46,24 @@ export function SeoHead({ title, description, canonicalPath }: SeoHeadProps) {
     }
     canonical.setAttribute('href', canonicalUrl);
 
-    trackPageView(canonicalPath, title);
-  }, [title, description, canonicalPath]);
+    const existingScript = document.getElementById('smartgodown-jsonld');
+    const jsonLd = noindex ? null : buildJsonLdGraph(normPath);
+    if (jsonLd) {
+      const script = existingScript ?? document.createElement('script');
+      script.id = 'smartgodown-jsonld';
+      script.setAttribute('type', 'application/ld+json');
+      script.textContent = JSON.stringify(jsonLd);
+      if (!existingScript) {
+        document.head.appendChild(script);
+      }
+    } else if (existingScript) {
+      existingScript.remove();
+    }
+
+    if (!noindex) {
+      trackPageView(normPath, title);
+    }
+  }, [title, description, canonicalPath, noindex]);
 
   return null;
 }

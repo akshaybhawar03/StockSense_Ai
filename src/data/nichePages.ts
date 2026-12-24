@@ -27,7 +27,7 @@ export const NICHE_PAGES: Record<string, NichePageConfig> = {
   electrical: {
     slug: '/electrical-shop-billing-software',
     badge: 'For Electrical Dealers, Switchgear & Cable Wholesalers',
-    seoTitle: 'Electrical Shop Billing Software (COIL + MTR) | Offline GST ERP — SmartGodown',
+    seoTitle: 'Electrical Shop Billing Software (COIL + MTR) | SmartGodown',
     seoDescription:
       'Bill Polycab, Finolex, Anchor & Legrand stock in COIL + MTR without calculators. 100% offline Windows electrical shop billing software with Delivery Challans, UPI QR & Tally XML.',
     h1: 'Electrical Shop Billing Software (COIL + MTR) — Built for Wire, Switchgear & Cable Counters',
@@ -109,7 +109,7 @@ export const NICHE_PAGES: Record<string, NichePageConfig> = {
   hardware: {
     slug: '/hardware-plumbing-billing-software',
     badge: 'For Hardware, Plumbing, CPVC Pipes, Sanitaryware & Fasteners',
-    seoTitle: 'Hardware, Plumbing & Sanitaryware Offline Billing Software — SmartGodown',
+    seoTitle: 'Hardware & Plumbing Billing Software (Offline) | SmartGodown',
     seoDescription:
       'Manage pipes in LENGTH/FT, fasteners in BOX/PCS, Plumber & Builder rate tiers, Udhaar ledger & Dead Stock alerts cleanly offline on Windows with SmartGodown.',
     h1: 'Hardware, Plumbing & Sanitaryware Offline Billing Software — Lengths, Boxes, Sets & Plumber Khata',
@@ -191,7 +191,7 @@ export const NICHE_PAGES: Record<string, NichePageConfig> = {
   challan: {
     slug: '/delivery-challan-gst-invoice-software',
     badge: 'For Project Suppliers, Electrical Contractors & Site Material Distributors',
-    seoTitle: 'Delivery Challan to GST Invoice Software India (Site Returns) — SmartGodown',
+    seoTitle: 'Delivery Challan to GST Invoice Software | SmartGodown',
     seoDescription:
       'Dispatch material on Delivery Challan (DC), record unused site returns, and convert only net consumed qty into one GST Tax Invoice without double stock deduction.',
     h1: 'Delivery Challan to GST Invoice Software India — Track Site Dispatches & Unused Returns Cleanly',
@@ -273,7 +273,7 @@ export const NICHE_PAGES: Record<string, NichePageConfig> = {
   offline: {
     slug: '/offline-billing-software-without-internet',
     badge: '100% Offline SQLite Desktop ERP • Zero Cloud Lock or Monthly Server Fees',
-    seoTitle: 'Offline Billing Software Without Internet (Basement Godowns & Tier-2/3 Shops) — SmartGodown',
+    seoTitle: 'Offline Billing Software Without Internet (PC) | SmartGodown',
     seoDescription:
       'Run fast GST billing, stock transfers, Cashbook & GSTR reports 100% offline on Windows 10/11 — zero internet needed inside basement godowns or weak-network markets.',
     h1: 'Offline Billing Software Without Internet — Zero Cloud Lag Inside Shop Counters & Basement Godowns',

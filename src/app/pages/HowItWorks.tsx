@@ -1,15 +1,20 @@
 import { Link } from 'react-router';
 import { SITE_CONFIG } from '@/config/site';
 import { SeoHead } from '@/app/components/SeoHead';
+import { InstallerTrustLine } from '@/app/components/InstallerTrustLine';
+import { FaqAccordionSection } from '@/app/components/FaqAccordionSection';
+import { GUIDE_FAQS, getRouteSeo } from '@/data/seoMeta';
 import { trackEvent } from '@/lib/analytics';
 
 export function HowItWorks() {
+  const seo = getRouteSeo('/guide')!;
+
   return (
     <div className="bg-[#F4F6F9] text-slate-900 pt-24 pb-16">
       <SeoHead
-        title="Installation, SmartScreen & Setup Guide (5-Min Windows Setup) | SmartGodown"
-        description="Step-by-step guide to install SmartGodown on Windows 10/11, pass Windows SmartScreen safely, import your Excel catalog in 2 minutes, and configure UPI QR & backups."
-        canonicalPath="/guide"
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.path}
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div>
@@ -47,6 +52,9 @@ export function HowItWorks() {
               <code className="bg-slate-100 px-1.5 py-0.5 rounded text-xs">%APPDATA%\SmartGodown\smartgodown.db</code>.
             </li>
           </ul>
+          <div className="pt-2">
+            <InstallerTrustLine />
+          </div>
         </section>
 
         <section className="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
@@ -96,6 +104,12 @@ export function HowItWorks() {
             </li>
           </ul>
         </section>
+
+        <FaqAccordionSection
+          heading="Setup & Installation FAQs"
+          faqs={GUIDE_FAQS}
+          className="pt-2"
+        />
       </div>
     </div>
   );

@@ -13,7 +13,6 @@ import {
   Calculator as CalcIcon,
   ReceiptIndianRupee,
   Lock,
-  ChevronDown,
   Smartphone,
   ArrowRight,
   Monitor,
@@ -21,6 +20,9 @@ import {
 import { toast } from 'sonner';
 import { SITE_CONFIG, buildWhatsAppUrl } from '@/config/site';
 import { SeoHead } from '@/app/components/SeoHead';
+import { InstallerTrustLine } from '@/app/components/InstallerTrustLine';
+import { FaqAccordionSection } from '@/app/components/FaqAccordionSection';
+import { HOME_FAQS, getRouteSeo } from '@/data/seoMeta';
 import { trackEvent, buildSendToPcWhatsAppUrl } from '@/lib/analytics';
 
 const APP_PREVIEWS = [
@@ -80,34 +82,8 @@ const PAIN_POINTS = [
   },
 ];
 
-const FAQS = [
-  {
-    q: 'Does SmartGodown work without internet inside my shop or basement godown?',
-    a: 'Yes. Every invoice, stock update, Challan, Cashbook entry, report, and backup runs 100% locally in SQLite on your Windows PC. Zero cloud lag and zero internet dependency.',
-  },
-  {
-    q: 'My CA already uses Tally. Will SmartGodown replace or work with Tally?',
-    a: 'Keep Tally for your CA if you want! SmartGodown handles fast counter billing (COIL+MTR, UPI QR, thermal receipts, godown stock, staff control) and exports 1-click Tally XML, GSTR-1 JSON, and GSTR-3B / GSTR-2B reconciliation directly for your CA.',
-  },
-  {
-    q: 'What happens if my billing PC crashes or has a power cut?',
-    a: 'SQLite WAL mode protects against sudden power loss mid-bill, and SmartGodown automatically writes hot snapshots to your configured secondary drive (e.g. D:\\SmartGodown_Backups) and any Google Drive / OneDrive local sync folder.',
-  },
-  {
-    q: 'Why does Windows sometimes show "Windows protected your PC" on installer launch?',
-    a: 'New desktop installers without a paid EV hardware certificate may show Windows SmartScreen initially. Simply click "More info" → "Run anyway" to install safely.',
-  },
-  {
-    q: 'Kya SmartGodown "bina internet GST billing" aur "electrical dukaan billing software" (COIL + MTR) dono support karta hai?',
-    a: 'Haan. SmartGodown 100% bina internet (offline SQLite) par chalta hai. Electrical shops mein 2 COIL + 15 MTR ek hi bill line mein deduct hota hai, aur plumbing/hardware shops mein Pipe Length + Ft aur Box + Pcs bhi manage hota hai.',
-  },
-  {
-    q: 'Dukan ke staff se purchase cost aur profit margin hide rakh sakte hain kya?',
-    a: 'Bilkul. Staff account se login karne par buying rate aur margin dikhta hi nahi hai, aur discount limit ya Udhaar credit limit cross karne par Owner PIN / Password approval lagta hai.',
-  },
-];
-
 export function Home() {
+  const seo = getRouteSeo('/')!;
   const [actShop, setActShop] = useState('');
   const [actEmail, setActEmail] = useState('');
   const [actPlan, setActPlan] = useState('Distributor Pro (Rs 4,999/yr)');
@@ -135,9 +111,9 @@ export function Home() {
   return (
     <div className="bg-[#F4F6F9] text-slate-900">
       <SeoHead
-        title="Electrical Shop Billing Software (COIL + MTR) | Offline GST ERP — SmartGodown"
-        description="100% offline Windows GST billing, COIL + MTR multi-unit stock, Delivery Challans, Dynamic UPI QR & CA-ready Tally XML for Indian Electrical & Hardware shops. Free 14-day trial."
-        canonicalPath="/"
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.path}
       />
       {/* Hero */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12">
@@ -213,6 +189,8 @@ export function Home() {
               14-Day Free Trial (Full Features) • {SITE_CONFIG.version} • Local SQLite + Auto Backup Mirroring
             </p>
 
+            <InstallerTrustLine />
+
             {/* Visual Annotated Windows SmartScreen Guide */}
             <div className="rounded-2xl bg-amber-50/80 border border-amber-200 p-4 space-y-3 max-w-xl">
               <div className="flex items-start gap-2 text-xs text-amber-950">
@@ -230,6 +208,8 @@ export function Home() {
                   <img
                     src="/screenshots/smartscreen-more-info.png"
                     alt="Windows SmartScreen screen showing More info link to click"
+                    width={713}
+                    height={627}
                     className="w-full h-28 object-cover object-top rounded-lg border border-slate-200"
                     loading="lazy"
                   />
@@ -289,11 +269,16 @@ export function Home() {
 
               {/* Real Crisp Screenshot Frame */}
               <div className="p-2.5 bg-slate-100">
-                <img
-                  src={currentPreview.src}
-                  alt={currentPreview.alt}
-                  className="w-full h-auto rounded-xl border border-slate-300 shadow-sm"
-                />
+                <div className="aspect-[1367/860] w-full overflow-hidden rounded-xl border border-slate-300 shadow-sm bg-white">
+                  <img
+                    src={currentPreview.src}
+                    alt={currentPreview.alt}
+                    width={1367}
+                    height={860}
+                    {...({ fetchpriority: 'high' } as Record<string, string>)}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
               </div>
 
               <div className="px-4 py-3 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
@@ -440,6 +425,7 @@ export function Home() {
             </div>
             <a
               href={SITE_CONFIG.downloadUrl}
+              onClick={() => trackEvent('trial_download', { location: 'home_pricing_trial' })}
               className="mt-6 w-full text-center py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm text-slate-900"
             >
               Download Free Trial
@@ -549,9 +535,12 @@ export function Home() {
 
           <div className="grid sm:grid-cols-2 gap-4 mb-4">
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Business / Shop Name</label>
+              <label htmlFor="act-shop" className="block text-xs font-bold text-slate-600 mb-1">Business / Shop Name</label>
               <input
+                id="act-shop"
+                name="shopName"
                 type="text"
+                autoComplete="organization"
                 value={actShop}
                 onChange={(e) => setActShop(e.target.value)}
                 placeholder="e.g. Mahalaxmi Electricals, Pune"
@@ -559,9 +548,12 @@ export function Home() {
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Email Address</label>
+              <label htmlFor="act-email" className="block text-xs font-bold text-slate-600 mb-1">Email Address</label>
               <input
+                id="act-email"
+                name="email"
                 type="email"
+                autoComplete="email"
                 value={actEmail}
                 onChange={(e) => setActEmail(e.target.value)}
                 placeholder="owner@yourshop.in"
@@ -569,8 +561,10 @@ export function Home() {
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">License Plan</label>
+              <label htmlFor="act-plan" className="block text-xs font-bold text-slate-600 mb-1">License Plan</label>
               <select
+                id="act-plan"
+                name="plan"
                 value={actPlan}
                 onChange={(e) => setActPlan(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:border-blue-500"
@@ -581,9 +575,12 @@ export function Home() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">32-Character Machine ID</label>
+              <label htmlFor="act-machine" className="block text-xs font-bold text-slate-600 mb-1">32-Character Machine ID</label>
               <input
+                id="act-machine"
+                name="machineId"
                 type="text"
+                autoComplete="off"
                 value={actMachine}
                 onChange={(e) => setActMachine(e.target.value)}
                 placeholder="Paste Machine ID (optional for demo)"
@@ -623,24 +620,10 @@ export function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
-        <h2 className="text-2xl font-extrabold text-slate-900 mb-5">Frequently Asked Questions</h2>
-        <div className="space-y-3">
-          {FAQS.map((item, idx) => (
-            <details
-              key={item.q}
-              open={idx === 0}
-              className="group bg-white border border-slate-200 rounded-xl p-4"
-            >
-              <summary className="font-bold text-slate-900 cursor-pointer flex justify-between items-center list-none">
-                <span>{item.q}</span>
-                <ChevronDown className="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform" />
-              </summary>
-              <p className="text-sm text-slate-600 mt-3 leading-relaxed">{item.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <FaqAccordionSection
+        faqs={HOME_FAQS}
+        className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16"
+      />
     </div>
   );
 }
